@@ -1,0 +1,260 @@
+/* ============================================================
+   Z & M · cinematic engagement invitation
+   ALL event information is configurable here.
+   ============================================================ */
+var CONFIG = {
+  /* palette: 'emerald' (her choice) | 'noir' */
+  theme: "emerald",
+  themes: {
+    emerald: {
+      bg: "#03130f", bg2: "#062019", bg3: "#0a2a22", bg4: "#0e3a2e",
+      ink: "#f4fbf7", muted: "#a9c4b9", gold: "#d4af37", goldL: "#f7e6ae"
+    },
+    noir: {
+      bg: "#050506", bg2: "#0d0d10", bg3: "#16161a", bg4: "#1d1d22",
+      ink: "#f5f2ea", muted: "#b0b0b8", gold: "#d4af37", goldL: "#f7e6ae"
+    }
+  },
+
+  event: {
+    iso: "2027-01-18T19:00:00+02:00",   /* the real instant — drives the countdown */
+    hour24: 19,                          /* 19 = 7 PM · 20 = 8 PM */
+    meridiem: "PM",                      /* "AM" | "PM" */
+    dateDot: "18.01.2027",
+    dateAr: "الاثنين ١٨ يناير ٢٠٢٧",
+    dateEn: "Monday, 18 January 2027",
+    timeAr: "٧:٠٠ مساءً",
+    timeEn: "7:00 PM"
+  },
+
+  couple: { brideAr: "زينب", groomAr: "محمد", brideEn: "Zainab", groomEn: "Mohamed", logo: "Z & M" },
+
+  venue: {
+    nameAr: "قاعة سيفين ستارز",
+    nameEn: "Seven Star Hall",
+    addrAr: "العباسية – القاهرة – مصر",
+    addrEn: "Abbasseya – Cairo – Egypt",
+    mapUrl: "https://www.google.com/maps/search/?api=1&query=" +
+      encodeURIComponent("قاعة سيفين ستارز ميدان العباسية القاهرة")
+  },
+
+  music: { src: "audio/piano.mp3", volume: 0.55 },
+  crystal: { text: "Z & M", duration: 4200 },
+  rings: { duration: 5200 },
+  maxLoaderMs: 9000,
+  maxRingsMs: 9000
+};
+
+(function () {
+  "use strict";
+  var ZM = window.ZM || {};
+  var $ = function (s) { return document.querySelector(s); };
+  var $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
+
+  /* ---------- theme ---------- */
+  (function theme() {
+    var t = CONFIG.themes[CONFIG.theme] || CONFIG.themes.emerald;
+    var r = document.documentElement.style;
+    r.setProperty("--bg", t.bg); r.setProperty("--bg2", t.bg2);
+    r.setProperty("--bg3", t.bg3); r.setProperty("--bg4", t.bg4);
+    r.setProperty("--ink", t.ink); r.setProperty("--muted", t.muted);
+    r.setProperty("--gold", t.gold); r.setProperty("--gold-l", t.goldL);
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", t.bg);
+  })();
+
+  /* ---------- copy from CONFIG ---------- */
+  function fill() {
+    var e = CONFIG.event, v = CONFIG.venue;
+    var set = function (sel, txt) { var el = $(sel); if (el) el.textContent = txt; };
+    set("#fact-date", e.dateDot);
+    set("#fact-venue", v.nameEn);
+    set("#fact-time", e.timeEn);
+    set("#fact-addr", v.addrEn);
+    set("#venue-name", v.nameEn);
+    set("#venue-addr", v.addrEn);
+    var dir = $("#directions"); if (dir) dir.href = v.mapUrl;
+  }
+
+  /* ---------- reveal ---------- */
+  function reveals() {
+    var els = $$(".reveal");
+    if (!("IntersectionObserver" in window)) { els.forEach(function (el) { el.classList.add("in"); }); return; }
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } });
+    }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+    els.forEach(function (el) { io.observe(el); });
+  }
+
+  /* ---------- music ---------- */
+  var bgm = $("#bgm"), musicBtn = $("#musicBtn"), wantMusic = true, faded = null;
+  function fadeTo(target, ms) {
+    if (faded) clearInterval(faded);
+    var from = bgm.volume, t0 = Date.now();
+    faded = setInterval(function () {
+      var k = Math.min(1, (Date.now() - t0) / ms);
+      bgm.volume = Math.max(0, Math.min(1, from + (target - from) * k));
+      if (k >= 1) clearInterval(faded);
+    }, 50);
+  }
+  function tryPlay() {
+    if (!wantMusic) return;
+    bgm.volume = 0;
+    var p = bgm.play();
+    if (p && p.then) {
+      p.then(function () {
+        musicBtn.classList.add("playing");
+        musicBtn.setAttribute("aria-pressed", "true");
+        fadeTo(CONFIG.music.volume, 2000);
+      }).catch(function () {
+        musicBtn.classList.remove("playing");
+        musicBtn.setAttribute("aria-pressed", "false");
+      });
+    }
+  }
+  if (musicBtn) musicBtn.addEventListener("click", function () {
+    if (bgm.paused) { wantMusic = true; tryPlay(); }
+    else {
+      wantMusic = false;
+      fadeTo(0, 400);
+      setTimeout(function () { if (!wantMusic) bgm.pause(); }, 420);
+      musicBtn.classList.remove("playing");
+      musicBtn.setAttribute("aria-pressed", "false");
+    }
+  });
+
+  /* ---------- share ---------- */
+  var shareBtn = $("#shareBtn");
+  if (shareBtn) shareBtn.addEventListener("click", function () {
+    var url = location.href;
+    if (navigator.share) { navigator.share({ title: "Z & M", text: "خطوبة زينب ومحمد", url: url }).catch(function () {}); return; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(function () { shareBtn.querySelector("span").textContent = "تم النسخ"; },
+        function () {});
+    }
+  });
+
+  /* ---------- gallery: swipe, arrows, dots, lightbox ---------- */
+  function gallery() {
+    var track = $("#gallery"), items = $$("#gallery .ph"), dots = $("#galDots");
+    var lb = $("#lightbox"), lbImg = $("#lbImg");
+    if (!track || !items.length) return;
+    var idx = 0;
+
+    items.forEach(function (b, i) {
+      var d = document.createElement("i");
+      if (i === 0) d.className = "on";
+      dots.appendChild(d);
+    });
+    function syncDots() {
+      Array.prototype.forEach.call(dots.children, function (d, i) { d.className = i === idx ? "on" : ""; });
+    }
+    function goTo(i) {
+      idx = Math.max(0, Math.min(items.length - 1, i));
+      var el = items[idx];
+      track.scrollTo({ left: el.offsetLeft - (track.clientWidth - el.clientWidth) / 2, behavior: "smooth" });
+      syncDots();
+    }
+    track.addEventListener("scroll", function () {
+      var mid = track.scrollLeft + track.clientWidth / 2, best = 0, bd = 1e9;
+      items.forEach(function (el, i) {
+        var c = el.offsetLeft + el.clientWidth / 2, d = Math.abs(c - mid);
+        if (d < bd) { bd = d; best = i; }
+      });
+      if (best !== idx) { idx = best; syncDots(); }
+    }, { passive: true });
+
+    var prev = $("#galPrev"), next = $("#galNext");
+    if (prev) prev.addEventListener("click", function () { goTo(idx - 1); });
+    if (next) next.addEventListener("click", function () { goTo(idx + 1); });
+
+    /* lightbox */
+    function open(i) {
+      idx = i;
+      lbImg.src = items[idx].dataset.src;
+      lbImg.alt = items[idx].querySelector("img").alt;
+      lb.hidden = false;
+      document.body.style.overflow = "hidden";
+      $("#lbClose").focus();
+    }
+    function close() { lb.hidden = true; document.body.style.overflow = ""; }
+    items.forEach(function (b, i) { b.addEventListener("click", function () { open(i); }); });
+    $("#lbClose").addEventListener("click", close);
+    $("#lbPrev").addEventListener("click", function () { open((idx - 1 + items.length) % items.length); });
+    $("#lbNext").addEventListener("click", function () { open((idx + 1) % items.length); });
+    lb.addEventListener("click", function (e) { if (e.target === lb) close(); });
+    document.addEventListener("keydown", function (e) {
+      if (lb.hidden) return;
+      if (e.key === "Escape") close();
+      if (e.key === "ArrowRight") open((idx - 1 + items.length) % items.length);
+      if (e.key === "ArrowLeft") open((idx + 1) % items.length);
+    });
+  }
+
+  /* ---------- cinematic sequence ---------- */
+  function boot() {
+    fill(); reveals(); gallery();
+
+    var loader = $("#loader"), bar = $("#loader-bar"), brand = $("#brand");
+    var ringsScene = $("#rings-scene"), ringsBox = $("#rings-canvas"), ringsFallback = $("#rings-fallback");
+    var flash = $("#flash"), site = $("#site"), topbar = $("#topbar");
+    var moved = false, ringsStarted = false;
+
+    function toRings() {
+      if (moved) return; moved = true;
+      if (brand) brand.classList.add("show");
+      loader.classList.add("done");
+      ringsScene.classList.add("show");
+      ringsScene.setAttribute("aria-hidden", "false");
+      if (bar) bar.style.width = "100%";
+      setTimeout(runRings, 800);
+    }
+    function runRings() {
+      if (ringsStarted) return; ringsStarted = true;
+      var guard = setTimeout(finish, CONFIG.maxRingsMs);
+      (ZM.rings ? ZM.rings.start(ringsBox, ringsFallback, CONFIG.rings) : Promise.resolve())
+        .then(function () { clearTimeout(guard); finish(); });
+    }
+    function finish() {
+      if (finish.done) return; finish.done = true;
+      if (flash) flash.classList.add("on");
+      setTimeout(function () {
+        ringsScene.classList.remove("show");
+        ringsScene.setAttribute("aria-hidden", "true");
+        loader.classList.add("done");
+        document.body.classList.remove("is-loading");
+        site.classList.add("show");
+        site.setAttribute("aria-hidden", "false");
+        if (topbar) topbar.hidden = false;
+        window.scrollTo(0, 0);
+        var once = function () { tryPlay(); window.removeEventListener("pointerdown", once); window.removeEventListener("keydown", once); };
+        window.addEventListener("pointerdown", once);
+        window.addEventListener("keydown", once);
+      }, 520);
+    }
+
+    setTimeout(function () { if (!moved) toRings(); }, CONFIG.maxLoaderMs);
+
+    var skip = $("#skipLoader");
+    if (skip) skip.addEventListener("click", function () { tryPlay(); toRings(); });
+
+    var crystalP = (ZM.crystal && $("#crystal-canvas"))
+      ? ZM.crystal.start($("#crystal-canvas"), {
+          text: CONFIG.crystal.text,
+          duration: CONFIG.crystal.duration,
+          onProgress: function (p) { if (bar) bar.style.width = Math.round(p * 100) + "%"; }
+        })
+      : Promise.resolve();
+    crystalP.then(function () { toRings(); });
+
+    if (ZM.countdown) {
+      ZM.countdown.start({ d: $("#cd-d"), h: $("#cd-h"), m: $("#cd-m"), s: $("#cd-s") }, CONFIG.event.iso);
+    }
+    document.addEventListener("visibilitychange", function () { if (document.hidden) bgm.pause(); });
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+
+  window.ZM_CONFIG = CONFIG;
+})();
