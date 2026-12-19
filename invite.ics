@@ -6,11 +6,11 @@ METHOD:PUBLISH
 BEGIN:VEVENT
 UID:zeinab-mohamed-20270118@zeinab-mohamed.vercel.app
 DTSTAMP:20261218T210000Z
-DTSTART:20270118T170000Z
-DTEND:20270118T190000Z
+DTSTART:20270118T150000Z
+DTEND:20270118T170000Z
 SUMMARY:خطوبة زينب ومحمد
 LOCATION:قاعة سيفين ستارز، ميدان العباسية، القاهرة
-DESCRIPTION:دعوة خطوبة زينب ومحمد - الاثنين ١٨ يناير ٢٠٢٧ الساعة ٧ مساءً
+DESCRIPTION:دعوة خطوبة زينب ومحمد - الاثنين ١٨ يناير ٢٠٢٧ الساعة ٥ مساءً
 BEGIN:VALARM
 TRIGGER:-PT3H
 ACTION:DISPLAY
