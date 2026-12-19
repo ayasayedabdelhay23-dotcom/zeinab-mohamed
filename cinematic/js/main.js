@@ -150,15 +150,29 @@ var CONFIG = {
   }
   function startMusic() { if (wantMusic && bgm.paused) { var p = tryPlay(); if (p && p.catch) p.catch(function () {}); } armAutoplay(); }
 
+  /* ---------- share text: built from CONFIG, never typed twice ---------- */
+  function inviteText() {
+    var e = CONFIG.event, v = CONFIG.venue, c = CONFIG.couple;
+    return "دعوة حفل خطوبة " + c.brideAr + " و" + c.groomAr + " 💍\n"
+      + e.dateAr + " · " + e.timeAr + "\n"
+      + v.nameAr + "، " + v.addrAr + "\n"
+      + e.dateEn + " · " + e.timeEn + "\n"
+      + v.nameEn + " – " + v.addrEn;
+  }
+  window.ZM_INVITE_TEXT = inviteText;
+
   /* ---------- share ---------- */
   var shareBtn = $("#shareBtn");
   if (shareBtn) shareBtn.addEventListener("click", function () {
-    var url = location.href;
-    if (navigator.share) { navigator.share({ title: "Z & M", text: "خطوبة زينب ومحمد", url: url }).catch(function () {}); return; }
+    var url = location.href.split("#")[0];
+    var text = inviteText() + "\n" + url;
+    if (navigator.share) { navigator.share({ title: "زينب ومحمد", text: inviteText(), url: url }).catch(function () {}); return; }
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(url).then(function () { shareBtn.querySelector("span").textContent = "تم النسخ"; },
+      navigator.clipboard.writeText(text).then(function () { shareBtn.querySelector("span").textContent = "تم النسخ"; },
         function () {});
+      return;
     }
+    window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank");
   });
 
   /* ---------- gallery: swipe, arrows, dots, lightbox ---------- */
@@ -377,22 +391,22 @@ var CONFIG = {
 /* ---------- share the invitation + save it as a picture ---------- */
 (function () {
   var PAGE_URL = location.href.split("#")[0];
-  var MSG = "دعوة حفل خطوبة زينب ومحمد 💍\nالاثنين ١٨ يناير ٢٠٢٧ · ٧ مساءً\nقاعة سيفين ستارز، العباسية\n";
+  function msg() { return window.ZM_INVITE_TEXT ? window.ZM_INVITE_TEXT() : ""; }
   var isPhone = /android|iphone|ipad|ipod|mobile/i.test(navigator.userAgent);
   var cache = null;
 
   function shareInvite() {
-    var text = MSG + "\n" + PAGE_URL;
+    var text = msg() + "\n" + PAGE_URL;
     if (isPhone) {
       window.open("whatsapp://send?text=" + encodeURIComponent(text), "_blank");
       setTimeout(function () {
         if (document.hidden) return;                 /* WhatsApp took over */
-        if (navigator.share) navigator.share({ title: "زينب ومحمد", text: MSG, url: PAGE_URL }).catch(function () {});
+        if (navigator.share) navigator.share({ title: "زينب ومحمد", text: msg(), url: PAGE_URL }).catch(function () {});
         else window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank");
       }, 1200);
       return;
     }
-    if (navigator.share) { navigator.share({ title: "زينب ومحمد", text: MSG, url: PAGE_URL }).catch(function () {}); return; }
+    if (navigator.share) { navigator.share({ title: "زينب ومحمد", text: msg(), url: PAGE_URL }).catch(function () {}); return; }
     window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank");
   }
 
