@@ -269,3 +269,32 @@ a{color:inherit;text-decoration:none}
   box-shadow:0 24px 60px rgba(0,0,0,.6);border-radius:2px}
 #saveSheet .hint{margin:0;font-family:var(--sans);font-size:.78rem;color:#cfe0d8;text-align:center;max-width:34ch}
 #saveSheet .acts{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+
+/* falling crystal — same motion as Fatima's page, crystal instead of petals */
+.crystal-rain{position:fixed;inset:0;z-index:4;pointer-events:none;overflow:hidden;opacity:.85;mix-blend-mode:screen;
+  transform:translateZ(0);backface-visibility:hidden}
+.crystal-rain i{position:absolute;top:-40px;display:block;opacity:0;
+  animation-name:cr-drop;animation-timing-function:linear;animation-iteration-count:infinite;
+  will-change:transform}
+.crystal-rain .shard{
+  background:
+    conic-gradient(from 205deg at 50% 46%,
+      rgba(255,255,255,.95) 0deg, rgba(178,226,255,.10) 42deg,
+      rgba(255,255,255,.85) 84deg, rgba(160,214,242,.08) 128deg,
+      rgba(255,247,218,.92) 172deg, rgba(178,226,255,.10) 216deg,
+      rgba(255,255,255,.9) 262deg, rgba(160,214,242,.08) 308deg,
+      rgba(255,255,255,.95) 360deg);
+  clip-path:polygon(50% 0%,100% 34%,74% 100%,26% 100%,0% 34%);
+  filter:drop-shadow(0 0 3px rgba(226,248,255,.5))}
+.crystal-rain .bead{
+  background:
+    radial-gradient(circle at 34% 28%,#fff 0%,rgba(255,255,255,.9) 13%,rgba(255,255,255,0) 33%),
+    radial-gradient(circle at 50% 50%,rgba(206,240,255,.22) 50%,rgba(255,255,255,.62) 72%,rgba(255,242,196,.34) 84%,rgba(255,255,255,0) 92%);
+  border-radius:50%;filter:drop-shadow(0 0 4px rgba(226,248,255,.45))}
+@keyframes cr-drop{
+  0%{transform:translate3d(0,0,0) rotate(0deg);opacity:0}
+  9%{opacity:.92}
+  88%{opacity:.7}
+  100%{transform:translate3d(var(--dx,20px),106vh,0) rotate(300deg);opacity:0}}
+@media (max-width:700px){.crystal-rain i:nth-child(n+11){display:none}}
+@media (prefers-reduced-motion:reduce){.crystal-rain{display:none!important}}
