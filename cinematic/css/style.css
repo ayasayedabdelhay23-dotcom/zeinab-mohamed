@@ -428,7 +428,7 @@ h2.script.rule::after{background:linear-gradient(270deg,transparent,rgba(247,230
 
 /* finale: rings + ribbon emblem, then the stack in the mock-up's order */
 .finale>.rose.tr{top:clamp(4px,2vw,16px);right:clamp(0px,1vw,8px)}
-.finale>.rose.bl{bottom:clamp(4px,2vw,16px);left:clamp(0px,1vw,8px)}
+.finale>.rose.bl{bottom:-12px;left:-16px;width:clamp(46px,13vw,62px);transform:translate(0,0) rotate(180deg)}
 .finale-rings{height:auto;width:min(360px,92%);aspect-ratio:854/186;margin:0 auto 10px;
   background:url(../images/rings-ribbon.webp) center/contain no-repeat;
   filter:drop-shadow(0 8px 18px rgba(0,0,0,.45))}
