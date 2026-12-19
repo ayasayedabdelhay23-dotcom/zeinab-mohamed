@@ -40,10 +40,10 @@ var CONFIG = {
   },
 
   music: { src: "audio/piano.mp3", volume: 0.55 },
-  crystal: { text: "Z & M", duration: 4200 },
-  rings: { duration: 5200 },
-  maxLoaderMs: 9000,
-  maxRingsMs: 9000
+  crystal: { text: "Z & M", duration: 1200 },
+  rings: { duration: 1800 },
+  maxLoaderMs: 4000,
+  maxRingsMs: 2500
 };
 
 (function () {
@@ -217,7 +217,7 @@ var CONFIG = {
       ringsScene.classList.add("show");
       ringsScene.setAttribute("aria-hidden", "false");
       if (bar) bar.style.width = "100%";
-      setTimeout(runRings, 800);
+      setTimeout(runRings, 300);
     }
     function runRings() {
       if (ringsStarted) return; ringsStarted = true;
@@ -240,7 +240,7 @@ var CONFIG = {
         var once = function () { tryPlay(); window.removeEventListener("pointerdown", once); window.removeEventListener("keydown", once); };
         window.addEventListener("pointerdown", once);
         window.addEventListener("keydown", once);
-      }, 520);
+      }, 360);
     }
 
     setTimeout(function () { if (!moved) toRings(); }, CONFIG.maxLoaderMs);
@@ -273,8 +273,8 @@ var CONFIG = {
 (function () {
   if (!window.matchMedia || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-  var SPEED = 15;        /* px per second — slow enough to read the card by */
-  var RESUME_MS = 1200;  /* pause after she stops before drifting again */
+  var SPEED = 42;        /* px per second — quick enough to carry her down the page */
+  var RESUME_MS = 900;   /* pause after she stops before drifting again */
 
   var paused = true, started = false, last = 0, pos = null;
   var resumeTimer = null, lastTouch = 0, expectedY = -1;
