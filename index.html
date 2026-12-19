@@ -415,15 +415,26 @@ main{position:relative;z-index:2}
   "use strict";
   var SITE = "https://ayasayedabdelhay23-dotcom.github.io/zeinab-mohamed/";
   var EVENT_ISO = "2027-01-18T17:00:00+02:00";
-  var VENUE = "قاعة سيفين ستارز، العباسية";
+  /* the one place the event wording lives: the share text and the calendar
+     link are both built from it, so the time cannot drift again */
+  var EV = {
+    dateAr: "الاثنين ١٨ يناير ٢٠٢٧", timeAr: "٥:٠٠ مساءً",
+    dateEn: "Monday, 18 January 2027", timeEn: "5:00 PM",
+    venueAr: "قاعة سيفين ستارز، العباسية", venueEn: "Seven Star Hall, Abbasseya"
+  };
+  var VENUE = EV.venueAr;
   var TITLE = "خطوبة زينب ومحمد";
   var MAPS = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("قاعة سيفين ستارز ميدان العباسية القاهرة");
+  function stamp(d) { return d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, ""); }
+  var _start = new Date(EVENT_ISO), _end = new Date(_start.getTime() + 2 * 3600 * 1000);
   var GCAL = "https://calendar.google.com/calendar/render?action=TEMPLATE"
     + "&text=" + encodeURIComponent(TITLE)
-    + "&dates=20270118T170000Z/20270118T190000Z"
-    + "&location=" + encodeURIComponent(VENUE + "، القاهرة")
+    + "&dates=" + stamp(_start) + "/" + stamp(_end)
+    + "&location=" + encodeURIComponent(EV.venueAr + "، القاهرة")
     + "&details=" + encodeURIComponent("دعوة خطوبة زينب ومحمد — " + SITE);
-  var WA = "https://wa.me/?text=" + encodeURIComponent("دعوة خطوبة زينب ومحمد ♥\nالاثنين ١٨ يناير ٢٠٢٧ · الساعة ٥ مساءً\n" + VENUE + "\n" + SITE);
+  var WA_TEXT = "دعوة خطوبة زينب ومحمد ♥\n" + EV.dateAr + " · الساعة " + EV.timeAr + "\n" + EV.venueAr + "\n"
+    + EV.dateEn + " · " + EV.timeEn + "\n" + EV.venueEn + "\n" + SITE;
+  var WA = "https://wa.me/?text=" + encodeURIComponent(WA_TEXT);
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   document.getElementById("mapsLink").href = MAPS;
