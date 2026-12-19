@@ -10,12 +10,11 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 html,body{margin:0;padding:0;background:var(--bg);color:var(--ink)}
-body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+body::before{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;
   background:
-    radial-gradient(130% 55% at 50% -6%,rgba(12,64,48,.55),transparent 62%),
-    radial-gradient(130% 50% at 50% 104%,rgba(9,52,39,.5),transparent 64%),
-    #03130f}
-body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.22;
+    radial-gradient(130% 55% at 50% -6%,rgba(12,64,48,.5),transparent 62%),
+    radial-gradient(130% 50% at 50% 104%,rgba(9,52,39,.45),transparent 64%)}
+body::after{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.2;
   background:url(../images/bg-texture.webp) center/cover no-repeat;mix-blend-mode:screen}
 body{font-family:var(--sans);line-height:1.8;overflow-x:hidden;
   background:
@@ -305,3 +304,17 @@ a{color:inherit;text-decoration:none}
 .invite-img{display:block;width:100%;height:auto;border-radius:2px;
   box-shadow:0 26px 64px rgba(0,0,0,.55),0 0 0 1px rgba(212,175,55,.16)}
 .hero-card .share-row{margin-top:clamp(14px,4vw,18px)}
+
+/* one fixed velvet backdrop: the page moves over it */
+.bg-fixed{position:fixed;top:0;left:0;width:100%;height:100vh;height:100lvh;z-index:0;
+  pointer-events:none;background:#03130f url(../images/bg-velvet.webp) center/cover no-repeat;
+  transform:translateZ(0);-webkit-transform:translateZ(0)}
+.bg-fixed::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(3,17,13,.42) 0%,rgba(3,17,13,.2) 26%,rgba(3,17,13,.34) 62%,rgba(3,17,13,.5) 100%)}
+/* the old per-section photos are gone: the backdrop stays still */
+.hero::before{display:none!important}
+.finale::before{display:none!important}
+.hero{background:transparent}
+.finale{background:transparent;padding-bottom:clamp(70px,12vw,120px)}
+.hero::after{background:linear-gradient(180deg,rgba(3,17,13,.28) 0%,rgba(3,17,13,.1) 30%,rgba(3,17,13,.26) 62%,rgba(3,17,13,.6) 100%)}
+.finale::after{background:linear-gradient(180deg,rgba(3,17,13,.3) 0%,rgba(3,17,13,.12) 40%,rgba(3,17,13,.05) 100%)}
