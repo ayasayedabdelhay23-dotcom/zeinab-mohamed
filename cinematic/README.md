@@ -45,7 +45,7 @@ var CONFIG = {
     nameAr: "قاعة سيفين ستارز",
     addrEn: "Abbasseya – Cairo – Egypt",
     addrAr: "العباسية – القاهرة – مصر",
-    mapUrl: "https://maps.google.com/?q=Seven+Star+Hall+Abbasseya+Cairo"
+    mapUrl: "https://www.google.com/maps/place/...@30.0742835,31.2840195,17z/..."  // verified pin, see note below
   },
   music: "audio/piano.mp3",
   crystalMs: 3600,   // crystal letter formation
@@ -67,6 +67,10 @@ The English and Arabic name lines, the blessing, the "Getting Engaged" line and 
 - `js/countdown.js` — live countdown to the engagement
 - `images/` — the three gallery photos (placeholders for now)
 - `audio/piano.mp3` — background music
+
+## Venue pin
+
+The Get Directions button points at the Google Maps place card for «قاعة سفن ستار - seven stars», the hall inside حديقة اللواء عادل محمد أبو الحديد, about 180 m from مسجد النور in Abbassia. Coordinates: 30.0742835, 31.2840195. If the hall moves or the pin turns out to be the wrong Seven Stars, replace `venue.mapUrl` in `js/main.js`.
 
 ## Notes
 
