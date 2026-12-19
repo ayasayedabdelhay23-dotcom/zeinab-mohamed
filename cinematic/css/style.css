@@ -298,3 +298,10 @@ a{color:inherit;text-decoration:none}
   100%{transform:translate3d(var(--dx,20px),106vh,0) rotate(300deg);opacity:0}}
 @media (max-width:700px){.crystal-rain i:nth-child(n+11){display:none}}
 @media (prefers-reduced-motion:reduce){.crystal-rain{display:none!important}}
+
+/* the card is her approved artwork, shown as-is */
+.hero-card{width:min(560px,100%);padding:0!important;border:0!important;background:none!important;box-shadow:none!important}
+.hero-card::before,.hero-card::after{display:none!important}
+.invite-img{display:block;width:100%;height:auto;border-radius:2px;
+  box-shadow:0 26px 64px rgba(0,0,0,.55),0 0 0 1px rgba(212,175,55,.16)}
+.hero-card .share-row{margin-top:clamp(14px,4vw,18px)}
