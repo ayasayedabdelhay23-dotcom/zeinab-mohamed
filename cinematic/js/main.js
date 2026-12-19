@@ -17,14 +17,14 @@ var CONFIG = {
   },
 
   event: {
-    iso: "2027-01-18T19:00:00+02:00",   /* the real instant — drives the countdown */
-    hour24: 19,                          /* 19 = 7 PM · 20 = 8 PM */
+    iso: "2027-01-18T17:00:00+02:00",   /* the real instant — drives the countdown */
+    hour24: 17,                          /* 17 = 5 PM · 19 = 7 PM */
     meridiem: "PM",                      /* "AM" | "PM" */
     dateDot: "18.01.2027",
     dateAr: "الاثنين ١٨ يناير ٢٠٢٧",
     dateEn: "Monday, 18 January 2027",
-    timeAr: "٧:٠٠ مساءً",
-    timeEn: "7:00 PM"
+    timeAr: "٥:٠٠ مساءً",
+    timeEn: "5:00 PM"
   },
 
   couple: { brideAr: "زينب", groomAr: "محمد", brideEn: "Zainab", groomEn: "Mohamed", logo: "Z & M" },
@@ -40,10 +40,10 @@ var CONFIG = {
   },
 
   music: { src: "audio/piano.mp3", volume: 0.55 },
-  crystal: { text: "Z & M", duration: 1200 },
-  rings: { duration: 1800 },
+  crystal: { text: "Z & M", duration: 900 },
+  rings: { duration: 1500 },
   maxLoaderMs: 4000,
-  maxRingsMs: 2500
+  maxRingsMs: 2000
 };
 
 (function () {
@@ -112,6 +112,7 @@ var CONFIG = {
         musicBtn.setAttribute("aria-pressed", "false");
       });
     }
+    return p;
   }
   if (musicBtn) musicBtn.addEventListener("click", function () {
     if (bgm.paused) { wantMusic = true; tryPlay(); }
@@ -123,6 +124,31 @@ var CONFIG = {
       musicBtn.setAttribute("aria-pressed", "false");
     }
   });
+
+  /* ---------- music starts by itself ----------
+     Try on load. Phone browsers block sound until the guest touches the page,
+     so the very first touch, tap, scroll or key press also starts the track.
+     The button stays in sync and still mutes. */
+  var autoplayArmed = false, lastTry = 0, AUTOPLAY_EVENTS = ["pointerdown", "touchstart", "touchend", "keydown", "wheel", "click"];
+  function disarmAutoplay() {
+    autoplayArmed = false;
+    AUTOPLAY_EVENTS.forEach(function (ev) { window.removeEventListener(ev, onFirstGesture, true); });
+  }
+  function onFirstGesture() {
+    if (!wantMusic || !bgm.paused) { disarmAutoplay(); return; }
+    var now = Date.now();
+    if (now - lastTry < 800) return;   /* one attempt at a time, never a loop */
+    lastTry = now;
+    var p = tryPlay();
+    if (p && p.then) p.then(disarmAutoplay, function () {});
+    else disarmAutoplay();
+  }
+  function armAutoplay() {
+    if (autoplayArmed) return;
+    autoplayArmed = true;
+    AUTOPLAY_EVENTS.forEach(function (ev) { window.addEventListener(ev, onFirstGesture, { capture: true, passive: true }); });
+  }
+  function startMusic() { if (wantMusic && bgm.paused) { var p = tryPlay(); if (p && p.catch) p.catch(function () {}); } armAutoplay(); }
 
   /* ---------- share ---------- */
   var shareBtn = $("#shareBtn");
@@ -204,6 +230,7 @@ var CONFIG = {
   /* ---------- cinematic sequence ---------- */
   function boot() {
     fill(); reveals(); gallery();
+    startMusic();
 
     var loader = $("#loader"), bar = $("#loader-bar"), brand = $("#brand");
     var ringsScene = $("#rings-scene"), ringsBox = $("#rings-canvas"), ringsFallback = $("#rings-fallback");
@@ -217,7 +244,7 @@ var CONFIG = {
       ringsScene.classList.add("show");
       ringsScene.setAttribute("aria-hidden", "false");
       if (bar) bar.style.width = "100%";
-      setTimeout(runRings, 300);
+      setTimeout(runRings, 200);
     }
     function runRings() {
       if (ringsStarted) return; ringsStarted = true;
@@ -237,10 +264,8 @@ var CONFIG = {
         site.setAttribute("aria-hidden", "false");
         if (topbar) topbar.hidden = false;
         window.scrollTo(0, 0);
-        var once = function () { tryPlay(); window.removeEventListener("pointerdown", once); window.removeEventListener("keydown", once); };
-        window.addEventListener("pointerdown", once);
-        window.addEventListener("keydown", once);
-      }, 360);
+        startMusic();
+      }, 300);
     }
 
     setTimeout(function () { if (!moved) toRings(); }, CONFIG.maxLoaderMs);
@@ -260,7 +285,10 @@ var CONFIG = {
     if (ZM.countdown) {
       ZM.countdown.start({ d: $("#cd-d"), h: $("#cd-h"), m: $("#cd-m"), s: $("#cd-s") }, CONFIG.event.iso);
     }
-    document.addEventListener("visibilitychange", function () { if (document.hidden) bgm.pause(); });
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) bgm.pause();
+      else if (wantMusic && bgm.paused) startMusic();
+    });
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
