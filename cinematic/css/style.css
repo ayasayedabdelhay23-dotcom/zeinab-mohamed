@@ -111,6 +111,10 @@ a{color:inherit;text-decoration:none}
   background:radial-gradient(70% 40% at 50% 26%,rgba(3,17,13,.55),rgba(3,17,13,.1) 62%,transparent 78%)}
 .emblem{position:relative;display:grid;justify-items:center;gap:2px}
 .emblem-rings{width:min(210px,52vw);height:auto;filter:drop-shadow(0 10px 26px rgba(0,0,0,.55))}
+.hero-rings{display:none;width:min(200px,54vw);aspect-ratio:1/1;height:auto;
+  filter:drop-shadow(0 14px 26px rgba(0,0,0,.5))}
+.emblem.is3d .emblem-rings{display:none}
+.emblem.is3d .hero-rings{display:block}
 .emblem-mono{margin:0;font-family:var(--en);font-size:clamp(1.5rem,6.4vw,2.1rem);letter-spacing:.34em;
   color:var(--gold-l);text-shadow:0 0 24px rgba(212,175,55,.45)}
 .hero-card{position:relative;width:min(600px,100%);margin-top:8px;
