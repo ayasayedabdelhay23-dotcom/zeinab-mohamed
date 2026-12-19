@@ -37,7 +37,7 @@
     g.restore();
   }
   function studioFaces() {
-    var S = 256;
+    var S = 128;
     return [
       // +X : right, one tall warm softbox
       face(S, S, function (g, w, h) { base(g, w, h); soft(g, w * 0.42, h * 0.42, w * 0.16, h * 0.42, "#fff4d6", 0.95); soft(g, w * 0.8, h * 0.7, w * 0.1, h * 0.12, "#ffe2a8", 0.5); }),
@@ -99,9 +99,9 @@
 
   /* ---- one band with a pavé row of stones ---- */
   function band(THREE, mats, opts) {
-    var R = 1, tube = opts.tube || 0.082, seg = opts.segments || 140;
+    var R = 1, tube = opts.tube || 0.082, seg = opts.segments || 84;
     var g = new THREE.Group();
-    var torus = new THREE.Mesh(new THREE.TorusGeometry(R, tube, 22, seg), mats.gold);
+    var torus = new THREE.Mesh(new THREE.TorusGeometry(R, tube, 14, seg), mats.gold);
     g.add(torus);
 
     // inner shadow line where the band meets itself: a thin dark torus, cheap depth
