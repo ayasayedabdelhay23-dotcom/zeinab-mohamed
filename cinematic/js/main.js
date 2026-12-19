@@ -294,7 +294,9 @@ var CONFIG = {
     var dt = (ts - last) / 1000;
     last = ts;
     if (dt > 0.25) dt = 0.25;
-    if (!paused && started && !document.hidden) {
+    var sheetEl = document.getElementById("saveSheet");
+    var sheetOpen = sheetEl && sheetEl.classList.contains("on");
+    if (!paused && started && !document.hidden && !sheetOpen) {
       if (pos === null) pos = window.scrollY;
       var limit = maxY();
       if (pos < limit - 0.5) {
@@ -333,4 +335,192 @@ var CONFIG = {
     setTimeout(waitForSite, 150);
   })();
   requestAnimationFrame(frame);
+})();
+
+/* ---------- share the invitation + save it as a picture ---------- */
+(function () {
+  var PAGE_URL = location.href.split("#")[0];
+  var MSG = "دعوة حفل خطوبة زينب ومحمد 💍\nالاثنين ١٨ يناير ٢٠٢٧ · ٧ مساءً\nقاعة سيفين ستارز، العباسية\n";
+  var isPhone = /android|iphone|ipad|ipod|mobile/i.test(navigator.userAgent);
+  var cache = null;
+
+  function shareInvite() {
+    var text = MSG + "\n" + PAGE_URL;
+    if (isPhone) {
+      window.open("whatsapp://send?text=" + encodeURIComponent(text), "_blank");
+      setTimeout(function () {
+        if (document.hidden) return;                 /* WhatsApp took over */
+        if (navigator.share) navigator.share({ title: "زينب ومحمد", text: MSG, url: PAGE_URL }).catch(function () {});
+        else window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank");
+      }, 1200);
+      return;
+    }
+    if (navigator.share) { navigator.share({ title: "زينب ومحمد", text: MSG, url: PAGE_URL }).catch(function () {}); return; }
+    window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank");
+  }
+
+  function loadImg(src) {
+    return new Promise(function (res) {
+      var i = new Image();
+      i.onload = function () { res(i); };
+      i.onerror = function () { res(null); };
+      i.src = src;
+    });
+  }
+
+  function draw(tex, rose) {
+    var W = 1080, H = 1620, cx = W / 2;
+    var cv = document.createElement("canvas");
+    cv.width = W; cv.height = H;
+    var x = cv.getContext("2d");
+    var GOLD = "#d4af37", GOLDL = "#f7e6ae", INK = "#f4fbf7", MUT = "#a9c4b9";
+
+    var g = x.createLinearGradient(0, 0, W * 0.35, H);
+    g.addColorStop(0, "#08291f"); g.addColorStop(0.45, "#04180f"); g.addColorStop(1, "#020c09");
+    x.fillStyle = g; x.fillRect(0, 0, W, H);
+
+    var rg = x.createRadialGradient(cx, H * 0.1, 30, cx, H * 0.1, H * 0.72);
+    rg.addColorStop(0, "rgba(22,92,70,.55)"); rg.addColorStop(1, "rgba(0,0,0,0)");
+    x.fillStyle = rg; x.fillRect(0, 0, W, H);
+
+    if (tex) { x.globalAlpha = 0.16; x.globalCompositeOperation = "screen"; x.drawImage(tex, 0, 0, W, H); x.globalCompositeOperation = "source-over"; x.globalAlpha = 1; }
+
+    /* double gold border + corner brackets */
+    x.strokeStyle = "rgba(212,175,55,.6)"; x.lineWidth = 3; x.strokeRect(46, 46, W - 92, H - 92);
+    x.strokeStyle = "rgba(212,175,55,.32)"; x.lineWidth = 1.6; x.strokeRect(70, 70, W - 140, H - 140);
+    x.strokeStyle = "rgba(212,175,55,.5)"; x.lineWidth = 2.4;
+    [[70, 70, 1, 1], [W - 70, 70, -1, 1], [70, H - 70, 1, -1], [W - 70, H - 70, -1, -1]].forEach(function (c) {
+      x.beginPath(); x.moveTo(c[0], c[1] + c[3] * 130); x.quadraticCurveTo(c[0], c[1], c[0] + c[2] * 130, c[1]); x.stroke();
+      x.beginPath(); x.moveTo(c[0], c[1] + c[3] * 92); x.quadraticCurveTo(c[0] + c[2] * 26, c[1] + c[3] * 26, c[0] + c[2] * 92, c[1]); x.stroke();
+    });
+
+    x.textAlign = "center"; x.textBaseline = "middle";
+
+    if (rose) {
+      var rw = 200, rh = rw * (rose.height / rose.width);
+      x.globalAlpha = 0.95;
+      x.drawImage(rose, cx - rw / 2, 108, rw, rh);
+      x.globalAlpha = 1;
+    }
+
+    x.font = '500 30px "Cormorant Garamond", serif';
+    if ("letterSpacing" in x) x.letterSpacing = "8px";
+    x.fillStyle = "#cddfd6";
+    x.fillText("WITH THE BLESSING OF OUR FAMILIES", cx, 404);
+    if ("letterSpacing" in x) x.letterSpacing = "0px";
+
+    var names = "Zainab & Mohamed";
+    x.font = '500 italic 104px "Cormorant Garamond", serif';
+    var nw = x.measureText(names).width;
+    var tg = x.createLinearGradient(cx - nw / 2, 0, cx + nw / 2, 0);
+    tg.addColorStop(0, "#8a6a1f"); tg.addColorStop(.26, "#f7e6ae"); tg.addColorStop(.52, "#fff8e0");
+    tg.addColorStop(.78, "#d4af37"); tg.addColorStop(1, "#8a6a1f");
+    x.fillStyle = tg;
+    x.fillText(names, cx, 502);
+
+    x.direction = "rtl";
+    x.font = '400 66px Amiri, serif'; x.fillStyle = "#f2faf6";
+    x.fillText("زينب ومحمد", cx, 600);
+    x.direction = "ltr";
+
+    /* divider */
+    x.strokeStyle = "rgba(212,175,55,.55)"; x.lineWidth = 1.6;
+    x.beginPath(); x.moveTo(cx - 250, 662); x.lineTo(cx - 46, 662); x.stroke();
+    x.beginPath(); x.moveTo(cx + 46, 662); x.lineTo(cx + 250, 662); x.stroke();
+    x.beginPath(); x.moveTo(cx, 650); x.lineTo(cx + 13, 662); x.lineTo(cx, 674); x.lineTo(cx - 13, 662); x.closePath();
+    x.strokeStyle = GOLD; x.lineWidth = 2; x.stroke();
+    x.fillStyle = "rgba(212,175,55,.35)"; x.fill();
+
+    x.font = '500 italic 48px "Cormorant Garamond", serif'; x.fillStyle = GOLDL;
+    x.fillText("We're Getting Engaged", cx, 742);
+
+    /* arabic invitation, wrapped */
+    var ar = "بكل الحب والسعادة، يتشرف زينب ومحمد بدعوتكم لمشاركتهم فرحة خطوبتهم.";
+    x.direction = "rtl";
+    x.font = "400 38px Amiri, serif"; x.fillStyle = "#e4f0ea";
+    var words = ar.split(" "), line = "", lines = [], maxW = 800;
+    words.forEach(function (w) {
+      var t = line ? line + " " + w : w;
+      if (x.measureText(t).width > maxW && line) { lines.push(line); line = w; } else line = t;
+    });
+    if (line) lines.push(line);
+    lines.forEach(function (l, i) { x.fillText(l, cx, 836 + i * 62); });
+
+    /* meta */
+    var metaY = 1214;
+    x.strokeStyle = "rgba(212,175,55,.22)"; x.lineWidth = 1.2;
+    x.beginPath(); x.moveTo(200, metaY - 62); x.lineTo(W - 200, metaY - 62); x.stroke();
+
+    x.font = "400 44px Tajawal, sans-serif"; x.fillStyle = GOLDL;
+    x.fillText("الاثنين ١٨ يناير ٢٠٢٧  ·  ٧:٠٠ مساءً", cx, metaY);
+    x.font = "400 38px Tajawal, sans-serif"; x.fillStyle = INK;
+    x.fillText("قاعة سيفين ستارز — العباسية، القاهرة", cx, metaY + 66);
+    x.direction = "ltr";
+    x.font = '500 28px "Cormorant Garamond", serif';
+    if ("letterSpacing" in x) x.letterSpacing = "4px";
+    x.fillStyle = MUT;
+    x.fillText("SEVEN STAR HALL  ·  7:00 PM", cx, metaY + 124);
+    if ("letterSpacing" in x) x.letterSpacing = "0px";
+
+    /* small gold flourish to close the composition */
+    x.strokeStyle = "rgba(212,175,55,.5)"; x.lineWidth = 1.4;
+    x.beginPath(); x.moveTo(cx - 150, 1470); x.lineTo(cx - 30, 1470); x.stroke();
+    x.beginPath(); x.moveTo(cx + 30, 1470); x.lineTo(cx + 150, 1470); x.stroke();
+    x.beginPath(); x.moveTo(cx, 1458); x.lineTo(cx + 11, 1470); x.lineTo(cx, 1482); x.lineTo(cx - 11, 1470); x.closePath();
+    x.strokeStyle = GOLD; x.lineWidth = 1.8; x.stroke();
+
+    return cv;
+  }
+
+  function build() {
+    if (cache) return Promise.resolve(cache);
+    return Promise.all([
+      (document.fonts && document.fonts.ready) ? document.fonts.ready : Promise.resolve(),
+      loadImg("images/bg-texture.webp"),
+      loadImg("images/rose-gold.webp")
+    ]).then(function (r) {
+      cache = draw(r[1], r[2]);
+      return cache;
+    });
+  }
+
+  function sheet() {
+    var el = document.getElementById("saveSheet");
+    if (el) return el;
+    el = document.createElement("div");
+    el.id = "saveSheet";
+    el.innerHTML = '<div class="sheet"><img alt="دعوة زينب ومحمد" />' +
+      '<p class="hint">اضغط مطولاً على الصورة لحفظها في هاتفك، أو استخدم زر الحفظ.</p>' +
+      '<div class="acts"><a class="btn-gold" download="zeinab-mohamed-invite.png"><span>حفظ الصورة</span></a>' +
+      '<button class="btn-gold" type="button" data-close><span>إغلاق</span></button></div></div>';
+    document.body.appendChild(el);
+    el.addEventListener("click", function (e) {
+      var t = e.target;
+      if (t === el || (t.closest && t.closest("[data-close]"))) el.classList.remove("on");
+    });
+    return el;
+  }
+
+  function saveInvite(btn) {
+    var label = btn.querySelector("span"), old = label.textContent;
+    label.textContent = "جاري التحضير…";
+    build().then(function (cv) {
+      cv.toBlob(function (blob) {
+        label.textContent = old;
+        if (!blob) return;
+        var url = URL.createObjectURL(blob);
+        var el = sheet();
+        el.querySelector("img").src = url;
+        el.querySelector("a").href = url;
+        el.classList.add("on");
+      }, "image/png");
+    }).catch(function () { label.textContent = old; });
+  }
+
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest ? e.target.closest("[data-act]") : null;
+    if (!b) return;
+    if (b.getAttribute("data-act") === "share") shareInvite();
+    else saveInvite(b);
+  });
 })();
