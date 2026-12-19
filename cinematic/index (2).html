@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#03130f" />
+<title>Z &amp; M · خطوبة زينب ومحمد</title>
+<meta name="description" content="دعوة خطوبة زينب ومحمد · الاثنين ١٨ يناير ٢٠٢٧ · قاعة سيفين ستارز، العباسية، القاهرة" />
+<meta property="og:title" content="Z & M · خطوبة زينب ومحمد" />
+<meta property="og:description" content="الاثنين ١٨ يناير ٢٠٢٧ · قاعة سيفين ستارز، العباسية" />
+<meta property="og:type" content="website" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2303130f'/%3E%3Cpath d='M32 50s-15-9.6-15-20a8.4 8.4 0 0115-5.1A8.4 8.4 0 0147 30c0 10.4-15 20-15 20z' fill='%23d4af37'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=Tajawal:wght@300;400;500&family=Great+Vibes&family=Noto+Naskh+Arabic:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/style.css" />
+<script>/* Vercel Web Analytics: only on the vercel.app host */
+if(/\.vercel\.app$/.test(location.hostname)){var s=document.createElement('script');s.src='/_vercel/insights/script.js';s.defer=true;document.head.appendChild(s);}</script>
+</head>
+<body class="is-loading">
+<div class="bg-fixed" aria-hidden="true"></div>
+
+<!-- ============ SCENE 0 · CRYSTAL LETTER FORMATION ============ -->
+<section id="loader" class="scene loader" aria-label="تشكيل الحروف الكريستالية">
+  <canvas id="crystal-canvas"></canvas>
+  <div class="loader-vignette"></div>
+  <div class="loader-brand" id="brand">
+    <span class="brand-line">Z &amp; M</span>
+    <span class="brand-sub">خطوبة زينب ومحمد</span>
+  </div>
+  <div class="loader-foot">
+    <div class="loader-bar"><i id="loader-bar"></i></div>
+    <button class="btn-ghost" id="skipLoader" type="button">تخطي المقدمة</button>
+  </div>
+</section>
+
+<!-- ============ SCENE 1 · 3D RINGS ============ -->
+<section id="rings-scene" class="scene rings-scene" aria-hidden="true">
+  <div id="rings-canvas" class="rings-canvas"></div>
+  <div class="rings-fallback" id="rings-fallback" aria-hidden="true">
+    <div class="ring ring-a"></div><div class="ring ring-b"></div><div class="ring-glow"></div>
+  </div>
+  <div class="rings-caption">Z &amp; M</div>
+  <div class="flash" id="flash"></div>
+</section>
+
+<!-- ============ TOP BAR ============ -->
+<header class="topbar" id="topbar" hidden>
+  <button id="musicBtn" class="pill" type="button" aria-pressed="false" aria-label="الموسيقى">
+    <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M17 9l4 6M21 9l-4 6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+    <svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+    <span>الموسيقى</span>
+  </button>
+  <button id="shareBtn" class="pill" type="button" aria-label="مشاركة">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M12 3l-4 4M12 3l4 4M5 14v5a2 2 0 002 2h10a2 2 0 002-2v-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+    <span>مشاركة</span>
+  </button>
+</header>
+
+<!-- ============ MAIN ============ -->
+<main id="site" class="site" aria-hidden="true">
+
+  <section class="hero" id="hero">
+    <div class="hero-veil"></div>
+    <div class="emblem reveal">
+      <svg class="emblem-rings" viewBox="0 0 240 128" aria-hidden="true">
+        <defs>
+          <linearGradient id="goldL" x1=".1" y1="0" x2=".9" y2="1">
+            <stop offset="0" stop-color="#6f5416"/><stop offset=".22" stop-color="#e9d190"/>
+            <stop offset=".45" stop-color="#fff8e0"/><stop offset=".62" stop-color="#d4af37"/>
+            <stop offset=".82" stop-color="#8a6a1f"/><stop offset="1" stop-color="#c9a94e"/>
+          </linearGradient>
+          <linearGradient id="goldR" x1=".9" y1="0" x2=".1" y2="1">
+            <stop offset="0" stop-color="#6f5416"/><stop offset=".28" stop-color="#f2dfa6"/>
+            <stop offset=".5" stop-color="#fff8e0"/><stop offset=".68" stop-color="#c9a94e"/>
+            <stop offset=".86" stop-color="#7d5f1b"/><stop offset="1" stop-color="#e3c87c"/>
+          </linearGradient>
+          <radialGradient id="diamond" cx="38%" cy="26%" r="76%">
+            <stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#e8f3ff"/><stop offset="1" stop-color="#a9c2d6"/>
+          </radialGradient>
+        </defs>
+        <g class="emblem-glow">
+        <circle cx="98.0" cy="68.0" r="48.10" fill="none" stroke="#fff6d8" stroke-width="1.1" opacity=".45"/>
+        <circle cx="98.0" cy="68.0" r="44.0" fill="none" stroke="url(#goldL)" stroke-width="9.0"/>
+        <circle cx="98.0" cy="68.0" r="39.90" fill="none" stroke="#5e4712" stroke-width="1.1" opacity=".5"/>
+        <line x1="139.4" y1="68.0" x2="144.6" y2="68.0" stroke="#6d5316" stroke-width=".7" opacity=".38"/>
+        <line x1="138.9" y1="74.5" x2="144.0" y2="75.3" stroke="#6d5316" stroke-width=".7" opacity=".38"/>
+        <line x1="137.4" y1="80.8" x2="142.3" y2="82.4" stroke="#6d5316" stroke-width=".7" opacity=".38"/>
+        <line x1="134.9" y1="86.8" x2="139.5" y2="89.2" stroke="#6d5316" stroke-width=".7" opacity=".38"/>
+        <line x1="131.5" y1="92.3" x2="135.7" y2="95.4" stroke="#6d5316" stroke-width=".7" opacity=".38"/>
+        <line x1="127.3" y1="97.3" x2="131.0" y2="101.0" stroke="#6d5316" stroke-width=".7" opacity=".38"/>
+        <line x1="122.3" y1="101.5" x2="125.4" y2="105.7" stroke="#6d5316" stroke-width=".7" opacity=".38"/>
+        <line x1="116.8" y1="104.9" x2="119.2" y2="109.5" stroke="#6d5316" stroke-width=".7" opacity=".38"/>
+        <line x1="110.8" y1="107.4" x2="112.4" y2="112.3" stroke="#6d5316" stroke-width=".7" opacity=".38"/>
+        <line x1="104.5" y1="108.9" x2="105.3" y2="114.0" stroke="#6d5316" stroke-width=".7" opacity=".38"/>
+        <line x1="98.0" y1="109.4" x2="98.0" y2="114.6" stroke="#6d5316" stroke-width=".7" opacity=".38"/>
+        <line x1="91.5" y1="108.9" x2="90.7" y2="114.0" stroke="#6d5316" stroke-width=".7" opacity=".38"/>
+        <line x1="85.2" y1="107.4" x2="83.6" y2="112.3" stroke="#6d5316" stroke-width=".7" opacity=".38"/>
+        <line x1="79.2" y1="104.9" x2="76.8" y2="109.5" stroke="#6d5316" stroke-width=".7" opacity=".38"/>
+        <line x1="73.7" y1="101.5" x2="70.6" y2="105.7" stroke="#6d5316" stroke-width=".7" opacity=".38"/>
+        <line x1="68.7" y1="97.3" x2="65.0" y2="101.0" stroke="#6d5316" stroke-width=".7" opacity=".38"/>
+        <line x1="64.5" y1="92.3" x2="60.3" y2="95.4" stroke="#6d5316" stroke-width=".7" opacity=".38"/>
+        <line x1="61.1" y1="86.8" x2="56.5" y2="89.2" stroke="#6d5316" stroke-width=".7" opacity=".38"/>
+        <line x1="58.6" y1="80.8" x2="53.7" y2="82.4" stroke="#6d5316" stroke-width=".7" opacity=".38"/>
+        <line x1="57.1" y1="74.5" x2="52.0" y2="75.3" stroke="#6d5316" stroke-width=".7" opacity=".38"/>
+        <line x1="56.6" y1="68.0" x2="51.4" y2="68.0" stroke="#6d5316" stroke-width=".7" opacity=".38"/>
+        <line x1="57.1" y1="61.5" x2="52.0" y2="60.7" stroke="#6d5316" stroke-width=".7" opacity=".38"/>
+        <line x1="58.6" y1="55.2" x2="53.7" y2="53.6" stroke="#6d5316" stroke-width=".7" opacity=".38"/>
+        <line x1="61.1" y1="49.2" x2="56.5" y2="46.8" stroke="#6d5316" stroke-width=".7" opacity=".38"/>
+        <line x1="64.5" y1="43.7" x2="60.3" y2="40.6" stroke="#6d5316" stroke-width=".7" opacity=".38"/>
+        <line x1="68.7" y1="38.7" x2="65.0" y2="35.0" stroke="#6d5316" stroke-width=".7" opacity=".38"/>
+        <line x1="73.7" y1="34.5" x2="70.6" y2="30.3" stroke="#6d5316" stroke-width=".7" opacity=".38"/>
+        <line x1="79.2" y1="31.1" x2="76.8" y2="26.5" stroke="#6d5316" stroke-width=".7" opacity=".38"/>
+        <line x1="85.2" y1="28.6" x2="83.6" y2="23.7" stroke="#6d5316" stroke-width=".7" opacity=".38"/>
+        <line x1="91.5" y1="27.1" x2="90.7" y2="22.0" stroke="#6d5316" stroke-width=".7" opacity=".38"/>
+        <line x1="98.0" y1="26.6" x2="98.0" y2="21.4" stroke="#6d5316" stroke-width=".7" opacity=".38"/>
+        <line x1="104.5" y1="27.1" x2="105.3" y2="22.0" stroke="#6d5316" stroke-width=".7" opacity=".38"/>
+        <line x1="110.8" y1="28.6" x2="112.4" y2="23.7" stroke="#6d5316" stroke-width=".7" opacity=".38"/>
+        <line x1="116.8" y1="31.1" x2="119.2" y2="26.5" stroke="#6d5316" stroke-width=".7" opacity=".38"/>
+        <line x1="122.3" y1="34.5" x2="125.4" y2="30.3" stroke="#6d5316" stroke-width=".7" opacity=".38"/>
+        <line x1="127.3" y1="38.7" x2="131.0" y2="35.0" stroke="#6d5316" stroke-width=".7" opacity=".38"/>
+        <line x1="131.5" y1="43.7" x2="135.7" y2="40.6" stroke="#6d5316" stroke-width=".7" opacity=".38"/>
+        <line x1="134.9" y1="49.2" x2="139.5" y2="46.8" stroke="#6d5316" stroke-width=".7" opacity=".38"/>
+        <line x1="137.4" y1="55.2" x2="142.3" y2="53.6" stroke="#6d5316" stroke-width=".7" opacity=".38"/>
+        <line x1="138.9" y1="61.5" x2="144.0" y2="60.7" stroke="#6d5316" stroke-width=".7" opacity=".38"/>
+        <circle cx="142.0" cy="68.0" r="48.10" fill="none" stroke="#fff6d8" stroke-width="1.1" opacity=".45"/>
+        <circle cx="142.0" cy="68.0" r="44.0" fill="none" stroke="url(#goldR)" stroke-width="9.0"/>
+        <circle cx="142.0" cy="68.0" r="39.90" fill="none" stroke="#5e4712" stroke-width="1.1" opacity=".5"/>
+        <line x1="183.4" y1="68.0" x2="188.6" y2="68.0" stroke="#6d5316" stroke-width=".7" opacity=".38"/>
+        <line x1="182.9" y1="74.5" x2="188.0" y2="75.3" stroke="#6d5316" stroke-width=".7" opacity=".38"/>
+        <line x1="181.4" y1="80.8" x2="186.3" y2="82.4" stroke="#6d5316" stroke-width=".7" opacity=".38"/>
+        <line x1="178.9" y1="86.8" x2="183.5" y2="89.2" stroke="#6d5316" stroke-width=".7" opacity=".38"/>
+        <line x1="175.5" y1="92.3" x2="179.7" y2="95.4" stroke="#6d5316" stroke-width=".7" opacity=".38"/>
+        <line x1="171.3" y1="97.3" x2="175.0" y2="101.0" stroke="#6d5316" stroke-width=".7" opacity=".38"/>
+        <line x1="166.3" y1="101.5" x2="169.4" y2="105.7" stroke="#6d5316" stroke-width=".7" opacity=".38"/>
+        <line x1="160.8" y1="104.9" x2="163.2" y2="109.5" stroke="#6d5316" stroke-width=".7" opacity=".38"/>
+        <line x1="154.8" y1="107.4" x2="156.4" y2="112.3" stroke="#6d5316" stroke-width=".7" opacity=".38"/>
+        <line x1="148.5" y1="108.9" x2="149.3" y2="114.0" stroke="#6d5316" stroke-width=".7" opacity=".38"/>
+        <line x1="142.0" y1="109.4" x2="142.0" y2="114.6" stroke="#6d5316" stroke-width=".7" opacity=".38"/>
+        <line x1="135.5" y1="108.9" x2="134.7" y2="114.0" stroke="#6d5316" stroke-width=".7" opacity=".38"/>
+        <line x1="129.2" y1="107.4" x2="127.6" y2="112.3" stroke="#6d5316" stroke-width=".7" opacity=".38"/>
+        <line x1="123.2" y1="104.9" x2="120.8" y2="109.5" stroke="#6d5316" stroke-width=".7" opacity=".38"/>
+        <line x1="117.7" y1="101.5" x2="114.6" y2="105.7" stroke="#6d5316" stroke-width=".7" opacity=".38"/>
+        <line x1="112.7" y1="97.3" x2="109.0" y2="101.0" stroke="#6d5316" stroke-width=".7" opacity=".38"/>
+        <line x1="108.5" y1="92.3" x2="104.3" y2="95.4" stroke="#6d5316" stroke-width=".7" opacity=".38"/>
+        <line x1="105.1" y1="86.8" x2="100.5" y2="89.2" stroke="#6d5316" stroke-width=".7" opacity=".38"/>
+        <line x1="102.6" y1="80.8" x2="97.7" y2="82.4" stroke="#6d5316" stroke-width=".7" opacity=".38"/>
+        <line x1="101.1" y1="74.5" x2="96.0" y2="75.3" stroke="#6d5316" stroke-width=".7" opacity=".38"/>
+        <line x1="100.6" y1="68.0" x2="95.4" y2="68.0" stroke="#6d5316" stroke-width=".7" opacity=".38"/>
+        <line x1="101.1" y1="61.5" x2="96.0" y2="60.7" stroke="#6d5316" stroke-width=".7" opacity=".38"/>
+        <line x1="102.6" y1="55.2" x2="97.7" y2="53.6" stroke="#6d5316" stroke-width=".7" opacity=".38"/>
+        <line x1="105.1" y1="49.2" x2="100.5" y2="46.8" stroke="#6d5316" stroke-width=".7" opacity=".38"/>
+        <line x1="108.5" y1="43.7" x2="104.3" y2="40.6" stroke="#6d5316" stroke-width=".7" opacity=".38"/>
+        <line x1="112.7" y1="38.7" x2="109.0" y2="35.0" stroke="#6d5316" stroke-width=".7" opacity=".38"/>
+        <line x1="117.7" y1="34.5" x2="114.6" y2="30.3" stroke="#6d5316" stroke-width=".7" opacity=".38"/>
+        <line x1="123.2" y1="31.1" x2="120.8" y2="26.5" stroke="#6d5316" stroke-width=".7" opacity=".38"/>
+        <line x1="129.2" y1="28.6" x2="127.6" y2="23.7" stroke="#6d5316" stroke-width=".7" opacity=".38"/>
+        <line x1="135.5" y1="27.1" x2="134.7" y2="22.0" stroke="#6d5316" stroke-width=".7" opacity=".38"/>
+        <line x1="142.0" y1="26.6" x2="142.0" y2="21.4" stroke="#6d5316" stroke-width=".7" opacity=".38"/>
+        <line x1="148.5" y1="27.1" x2="149.3" y2="22.0" stroke="#6d5316" stroke-width=".7" opacity=".38"/>
+        <line x1="154.8" y1="28.6" x2="156.4" y2="23.7" stroke="#6d5316" stroke-width=".7" opacity=".38"/>
+        <line x1="160.8" y1="31.1" x2="163.2" y2="26.5" stroke="#6d5316" stroke-width=".7" opacity=".38"/>
+        <line x1="166.3" y1="34.5" x2="169.4" y2="30.3" stroke="#6d5316" stroke-width=".7" opacity=".38"/>
+        <line x1="171.3" y1="38.7" x2="175.0" y2="35.0" stroke="#6d5316" stroke-width=".7" opacity=".38"/>
+        <line x1="175.5" y1="43.7" x2="179.7" y2="40.6" stroke="#6d5316" stroke-width=".7" opacity=".38"/>
+        <line x1="178.9" y1="49.2" x2="183.5" y2="46.8" stroke="#6d5316" stroke-width=".7" opacity=".38"/>
+        <line x1="181.4" y1="55.2" x2="186.3" y2="53.6" stroke="#6d5316" stroke-width=".7" opacity=".38"/>
+        <line x1="182.9" y1="61.5" x2="188.0" y2="60.7" stroke="#6d5316" stroke-width=".7" opacity=".38"/>
+        <path d="M130.7 38.6 A44.0 44.0 0 0 1 130.7 97.4" fill="none" stroke="url(#goldL)" stroke-width="9.0"/><path d="M130.7 38.6 A44.0 44.0 0 0 1 130.7 97.4" fill="none" stroke="#fff6d8" stroke-width="1" opacity=".35" transform="translate(0,-4.6)"/><path d="M130.7 38.6 A44.0 44.0 0 0 1 130.7 97.4" fill="none" stroke="#5e4712" stroke-width="1" opacity=".4" transform="translate(0,4.6)"/>
+        <circle cx="134.5" cy="92.6" r="1.45" fill="#ffffff" opacity=".92"/>
+        <circle cx="134.5" cy="92.6" r="2.1" fill="none" stroke="#8a6a1f" stroke-width=".4" opacity=".55"/>
+        <circle cx="127.4" cy="100.7" r="1.45" fill="#ffffff" opacity=".92"/>
+        <circle cx="127.4" cy="100.7" r="2.1" fill="none" stroke="#8a6a1f" stroke-width=".4" opacity=".55"/>
+        <circle cx="118.7" cy="106.8" r="1.45" fill="#ffffff" opacity=".92"/>
+        <circle cx="118.7" cy="106.8" r="2.1" fill="none" stroke="#8a6a1f" stroke-width=".4" opacity=".55"/>
+        <circle cx="108.6" cy="110.7" r="1.45" fill="#ffffff" opacity=".92"/>
+        <circle cx="108.6" cy="110.7" r="2.1" fill="none" stroke="#8a6a1f" stroke-width=".4" opacity=".55"/>
+        <circle cx="98.0" cy="112.0" r="1.45" fill="#ffffff" opacity=".92"/>
+        <circle cx="98.0" cy="112.0" r="2.1" fill="none" stroke="#8a6a1f" stroke-width=".4" opacity=".55"/>
+        <circle cx="87.4" cy="110.7" r="1.45" fill="#ffffff" opacity=".92"/>
+        <circle cx="87.4" cy="110.7" r="2.1" fill="none" stroke="#8a6a1f" stroke-width=".4" opacity=".55"/>
+        <circle cx="77.3" cy="106.8" r="1.45" fill="#ffffff" opacity=".92"/>
+        <circle cx="77.3" cy="106.8" r="2.1" fill="none" stroke="#8a6a1f" stroke-width=".4" opacity=".55"/>
+        <circle cx="68.6" cy="100.7" r="1.45" fill="#ffffff" opacity=".92"/>
+        <circle cx="68.6" cy="100.7" r="2.1" fill="none" stroke="#8a6a1f" stroke-width=".4" opacity=".55"/>
+        <circle cx="61.5" cy="92.6" r="1.45" fill="#ffffff" opacity=".92"/>
+        <circle cx="61.5" cy="92.6" r="2.1" fill="none" stroke="#8a6a1f" stroke-width=".4" opacity=".55"/>
+        <circle cx="100.7" cy="53.0" r="1.45" fill="#ffffff" opacity=".92"/>
+        <circle cx="100.7" cy="53.0" r="2.1" fill="none" stroke="#8a6a1f" stroke-width=".4" opacity=".55"/>
+        <circle cx="106.4" cy="42.1" r="1.45" fill="#ffffff" opacity=".92"/>
+        <circle cx="106.4" cy="42.1" r="2.1" fill="none" stroke="#8a6a1f" stroke-width=".4" opacity=".55"/>
+        <circle cx="114.9" cy="33.3" r="1.45" fill="#ffffff" opacity=".92"/>
+        <circle cx="114.9" cy="33.3" r="2.1" fill="none" stroke="#8a6a1f" stroke-width=".4" opacity=".55"/>
+        <circle cx="125.5" cy="27.2" r="1.45" fill="#ffffff" opacity=".92"/>
+        <circle cx="125.5" cy="27.2" r="2.1" fill="none" stroke="#8a6a1f" stroke-width=".4" opacity=".55"/>
+        <circle cx="137.4" cy="24.2" r="1.45" fill="#ffffff" opacity=".92"/>
+        <circle cx="137.4" cy="24.2" r="2.1" fill="none" stroke="#8a6a1f" stroke-width=".4" opacity=".55"/>
+        <circle cx="149.6" cy="24.7" r="1.45" fill="#ffffff" opacity=".92"/>
+        <circle cx="149.6" cy="24.7" r="2.1" fill="none" stroke="#8a6a1f" stroke-width=".4" opacity=".55"/>
+        <circle cx="161.3" cy="28.5" r="1.45" fill="#ffffff" opacity=".92"/>
+        <circle cx="161.3" cy="28.5" r="2.1" fill="none" stroke="#8a6a1f" stroke-width=".4" opacity=".55"/>
+        <circle cx="171.4" cy="35.3" r="1.45" fill="#ffffff" opacity=".92"/>
+        <circle cx="171.4" cy="35.3" r="2.1" fill="none" stroke="#8a6a1f" stroke-width=".4" opacity=".55"/>
+        <g transform="translate(0,2.5)"><circle cx="98" cy="18" r="9" fill="#0b2a22" opacity=".55"/><path d="M98 4 l8 10 -8 12 -8-12z" fill="url(#diamond)"/><path d="M98 4 l8 10 h-16z" fill="#ffffff" opacity=".75"/><path d="M90 14 h16 M98 4 v22" stroke="#ffffff" stroke-width=".6" opacity=".55"/><path d="M98 4 l-8 10 M98 4 l8 10" stroke="#cfe2f2" stroke-width=".6" opacity=".8"/></g>
+        </g>
+      </svg>
+      <canvas class="hero-rings" id="heroRings" aria-hidden="true"></canvas>
+      <p class="emblem-mono">Z &amp; M</p>
+    </div>
+
+    <div class="hero-card reveal">
+      <img class="invite-img" src="images/invite-card.webp"
+           alt="دعوة خطوبة زينب ومحمد — الاثنين ١٨ يناير ٢٠٢٧، الساعة ٥ مساءً، قاعة سيفين ستارز، العباسية، القاهرة"
+           width="920" height="1380" />
+      <div class="share-row">
+        <button class="btn-gold btn-share" data-act="share" type="button" aria-label="شارك الدعوة على واتساب">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.6a8.4 8.4 0 01-12.4 7.4L3.5 20.5l1.5-4.5a8.4 8.4 0 1115.5-4.4z" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8.9 8.4c.3-.6.6-.6.9-.6h.5c.2 0 .4 0 .6.5l.7 1.7c.1.2 0 .4-.1.6l-.5.6c-.1.1-.2.3 0 .5.4.7 1.4 1.7 2.3 2.1.2.1.4.1.5-.1l.5-.6c.2-.2.4-.2.6-.1l1.6.8c.4.2.5.3.5.5 0 .2 0 .9-.4 1.4-.4.5-1.1.8-1.6.8-1.3 0-3.3-.9-4.8-2.4-1.4-1.4-2.2-3.2-2.2-4.2 0-.5.2-1.1.4-1.5z" fill="currentColor"/></svg>
+          <span>شارك الدعوة</span>
+        </button>
+        <button class="btn-gold btn-share" data-act="save" type="button" aria-label="حمّل صورة الدعوة">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M12 15l-4-4M12 15l4-4M5 19h14" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+          <span>حمّل الدعوة</span>
+        </button>
+      </div>
+    </div>
+    <a class="scroll-hint" href="#story" aria-label="انزل"><span></span></a>
+  </section>
+
+  <section class="band" id="story">
+    <div class="band-head reveal">
+      <h2 class="script">Our Story</h2>
+      <p class="band-sub">A journey of love… and a forever to come</p>
+    </div>
+    <p class="band-sub band-verse reveal">
+      <span class="ln">هنا تبدأ حكاية قلبين،</span>
+      <span class="ln">ويُزهر العمر بأجمل الأقدار،</span>
+      <span class="ln">وتُكتب أجمل البدايات بحضور من نحب <i class="vheart" aria-hidden="true">♥</i></span>
+    </p>
+    <div class="gallery-wrap reveal">
+      <i class="rose tr" aria-hidden="true"></i><i class="rose bl" aria-hidden="true"></i>
+      <div class="gallery single" id="gallery">
+        <button class="ph" data-src="images/couple.webp" aria-label="صورة زينب ومحمد">
+          <img src="images/couple.webp" alt="زينب ومحمد" loading="lazy" decoding="async" />
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="band two-col" id="whenwhere">
+    <div class="col col-cd reveal">
+      <div class="cd-head">
+      <i class="rose tr" aria-hidden="true"></i><i class="rose bl" aria-hidden="true"></i>
+      <h2 class="script">Countdown</h2>
+      <div class="orn-hearts" aria-hidden="true"><span></span><svg viewBox="0 0 46 22" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linejoin="round"><path d="M12 20.2S3.2 14.2 3.2 8.7A5.1 5.1 0 0 1 12 5.7a5.1 5.1 0 0 1 8.8 3c0 5.5-8.8 11.5-8.8 11.5z"/><path d="M28.4 21.2S19.6 15.2 19.6 9.7a5.1 5.1 0 0 1 8.8-3 5.1 5.1 0 0 1 8.8 3c0 5.5-8.8 11.5-8.8 11.5z"/></svg><span></span></div>
+      <p class="band-sub">Until Our Engagement</p>
+      </div>
+      <div class="cd" id="cd">
+        <div class="cd-cell"><b id="cd-d">00</b><i>Days</i></div>
+        <div class="cd-cell"><b id="cd-h">00</b><i>Hours</i></div>
+        <div class="cd-cell"><b id="cd-m">00</b><i>Minutes</i></div>
+        <div class="cd-cell"><b id="cd-s">00</b><i>Seconds</i></div>
+      </div>
+    </div>
+    <div class="col reveal">
+      <h2 class="script rule">Our Venue</h2>
+      <p class="band-sub" id="venue-addr">Abbasseya – Cairo – Egypt</p>
+      <div class="venue-card">
+        <i class="rose tr" aria-hidden="true"></i><i class="rose bl" aria-hidden="true"></i>
+        <svg class="venue-pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.1-7-11a7 7 0 0114 0c0 4.9-7 11-7 11z" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="12" cy="10" r="2.6" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+        <b id="venue-name">Seven Star Hall</b>
+      </div>
+      <a class="btn-gold" id="directions" href="#" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.1-7-11a7 7 0 0114 0c0 4.9-7 11-7 11z" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="10" r="2.6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+        Get Directions
+      </a>
+    </div>
+  </section>
+
+  <section class="finale" id="finale">
+    <i class="rose tr" aria-hidden="true"></i><i class="rose bl" aria-hidden="true"></i>
+    <div class="finale-rings reveal" aria-hidden="true"></div>
+    <p class="fin-quote reveal" dir="ltr">“Every beautiful story begins with a special moment.”</p>
+    <p class="fin-thanks reveal" dir="ltr">Thank you for being part of our special day.</p>
+    <div class="orn reveal" aria-hidden="true"><i></i></div>
+    <p class="fin-ar reveal">في انتظاركم يوم الاثنين ١٨ يناير</p>
+    <p class="fin-mono reveal">Zainab <span>♥</span> Mohamed</p>
+    <div class="orn orn-tail reveal" aria-hidden="true"><i></i></div>
+    <div class="share-row reveal">
+      <button class="btn-gold btn-share" data-act="share" type="button" aria-label="شارك الدعوة على واتساب">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.6a8.4 8.4 0 01-12.4 7.4L3.5 20.5l1.5-4.5a8.4 8.4 0 1115.5-4.4z" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8.9 8.4c.3-.6.6-.6.9-.6h.5c.2 0 .4 0 .6.5l.7 1.7c.1.2 0 .4-.1.6l-.5.6c-.1.1-.2.3 0 .5.4.7 1.4 1.7 2.3 2.1.2.1.4.1.5-.1l.5-.6c.2-.2.4-.2.6-.1l1.6.8c.4.2.5.3.5.5 0 .2 0 .9-.4 1.4-.4.5-1.1.8-1.6.8-1.3 0-3.3-.9-4.8-2.4-1.4-1.4-2.2-3.2-2.2-4.2 0-.5.2-1.1.4-1.5z" fill="currentColor"/></svg>
+        <span>شارك الدعوة</span>
+      </button>
+      <button class="btn-gold btn-share" data-act="save" type="button" aria-label="حمّل صورة الدعوة">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M12 15l-4-4M12 15l4-4M5 19h14" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+        <span>حمّل الدعوة</span>
+      </button>
+    </div>
+
+  </section>
+</main>
+
+<audio id="bgm" src="audio/piano.mp3" loop preload="none"></audio>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="عرض الصورة" hidden>
+  <button class="lb-close" id="lbClose" aria-label="إغلاق">×</button>
+  <button class="lb-nav prev" id="lbPrev" aria-label="السابق">‹</button>
+  <img id="lbImg" alt="" />
+  <button class="lb-nav next" id="lbNext" aria-label="التالي">›</button>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js" defer></script>
+<script src="js/rings3d.js" defer></script>
+<script src="js/hero-rings.js" defer></script>
+<script src="js/crystal-animation.js" defer></script>
+<script src="js/rings-animation.js" defer></script>
+<script src="js/countdown.js" defer></script>
+<script src="js/main.js" defer></script>
+</body>
+</html>
