@@ -1,4 +1,5 @@
-/* Two golden rings, Three.js if available, CSS fallback otherwise. */
+/* Intro scene: the photoreal ring pair flies in, interlocks, turns on a turntable,
+   then hands over to the site. Falls back to CSS rings when WebGL is unavailable. */
 (function () {
   var ZM = (window.ZM = window.ZM || {});
 
@@ -16,7 +17,7 @@
       var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       if (reduce) dur = 2200;
 
-      if (!window.THREE || !hasWebGL()) {
+      if (!window.THREE || !ZM.rings3d || !hasWebGL()) {
         if (fallbackEl) fallbackEl.classList.add("on");
         return new Promise(function (res) { setTimeout(res, Math.min(dur, 3200)); });
       }
@@ -27,7 +28,7 @@
       var portrait = H >= W;
       var renderer;
       try {
-        renderer = new THREE.WebGLRenderer({ antialias: W < 600 ? false : true, alpha: true, preserveDrawingBuffer: true, powerPreference: "high-performance" });
+        renderer = new THREE.WebGLRenderer({ antialias: W < 600 ? false : true, alpha: true, powerPreference: "high-performance" });
       } catch (e) {
         if (fallbackEl) fallbackEl.classList.add("on");
         return new Promise(function (res) { setTimeout(res, 3000); });
@@ -38,47 +39,37 @@
 
       var scene = new THREE.Scene();
       var camera = new THREE.PerspectiveCamera(45, W / H, 0.1, 100);
-      camera.position.set(0, 0, portrait ? 5.2 : 6.2);
+      camera.position.set(0, 0, portrait ? 5.0 : 6.2);
 
-      scene.add(new THREE.AmbientLight(0xffffff, 0.32));
-      var key = new THREE.DirectionalLight(0xfff0c8, 1.15); key.position.set(3, 4, 5); scene.add(key);
-      var rim = new THREE.DirectionalLight(0xffcf7a, 0.85); rim.position.set(-4, -2, -3); scene.add(rim);
-      var fill = new THREE.PointLight(0xfff6e0, 0.55, 30); fill.position.set(0, 0, 4); scene.add(fill);
+      scene.add(new THREE.AmbientLight(0xffffff, 0.28));
+      var key = new THREE.DirectionalLight(0xfff0c8, 1.25); key.position.set(3, 4, 5); scene.add(key);
+      var rim = new THREE.DirectionalLight(0xffcf7a, 0.9); rim.position.set(-4, -2, -3); scene.add(rim);
 
-      function goldMat() {
-        return new THREE.MeshPhongMaterial({ color: 0xc39b2e, specular: 0xfff4d0, shininess: 90, reflectivity: 1 });
-      }
-      function crystalMat() {
-        return new THREE.MeshPhongMaterial({ color: 0xffffff, specular: 0xffffff, shininess: 300, transparent: true, opacity: 0.9 });
-      }
-
-      function makeRing(sign) {
-        var g = new THREE.Group();
-        var torus = new THREE.Mesh(new THREE.TorusGeometry(1, 0.105, 18, 90), goldMat());
-        g.add(torus);
-        // small crystals set on the face of the ring
-        for (var i = 0; i < 3; i++) {
-          var sz = 0.075 + (i === 1 ? 0.045 : 0);
-          var cr = new THREE.Mesh(new THREE.OctahedronGeometry(sz, 0), crystalMat());
-          var a = -0.3 + i * 0.3;
-          cr.position.set(Math.sin(a) * 0.99, Math.cos(a) * 0.99, 0.1);
-          cr.rotation.set(0.5, 0.8, 0.3);
-          g.add(cr);
-        }
-        if (portrait) g.position.set(sign * 0.12, sign * 1.34, 0);
-        else g.position.set(sign * 2.1, sign * 0.3, 0);
-        g.rotation.set(-0.32, sign * 0.32, sign * 0.2);
-        return g;
-      }
-      var A = makeRing(-1), B = makeRing(1);
-      var grp = new THREE.Group();
-      grp.scale.setScalar(portrait ? 0.56 : 1);
-      grp.add(A); grp.add(B);
+      var rings = ZM.rings3d.build(THREE, renderer, {
+        tube: 0.085, stonesPerRing: 30, stoneR: 0.032,
+        tilt: -0.26, sparkScale: portrait ? 0.6 : 0.8, shadow: 0.45
+      });
+      var grp = rings.root;
+      grp.scale.setScalar(portrait ? 0.44 : 0.78);
       scene.add(grp);
 
-      // central crystal for the transition
-      var big = new THREE.Mesh(new THREE.OctahedronGeometry(0.42, 0), crystalMat());
-      big.position.set(0, 0, 0.6); big.scale.setScalar(0.001); grp.add(big);
+      var A = rings.A, B = rings.B;
+      var A_END = A.position.clone(), B_END = B.position.clone();
+      var A_START = A_END.clone().add(new THREE.Vector3(-0.66, -0.54, 0));
+      var B_START = B_END.clone().add(new THREE.Vector3(0.66, 0.54, 0));
+
+      // glass crystal for the hand-off flash
+      var glass = new THREE.Mesh(
+        new THREE.OctahedronGeometry(0.42, 0),
+        new THREE.MeshStandardMaterial({
+          color: 0xffffff, metalness: 0.1, roughness: 0.03,
+          envMap: rings.materials.gold.envMap, envMapIntensity: 2.2,
+          transparent: true, opacity: 0.72
+        })
+      );
+      glass.position.set(0, 0, 0.55);
+      glass.scale.setScalar(0.001);
+      grp.add(glass);
 
       var start = performance.now();
       var raf, done = false, resolveFn;
@@ -87,30 +78,24 @@
       function frame(now) {
         var t = now - start, k = Math.min(1, t / dur);
         var e = 1 - Math.pow(1 - k, 2.2);
-        var overlap = Math.max(0, Math.min(1, (k - 0.25) / 0.6));
+        var overlap = Math.max(0, Math.min(1, (k - 0.22) / 0.55));
 
-        if (portrait) {
-          A.position.set(-0.12, -1.34 + overlap * 0.86, 0);
-          B.position.set(0.12, 1.34 - overlap * 0.86, 0);
-        } else {
-          A.position.set(-2.1 + overlap * 1.62, -0.3 + overlap * 0.16, 0);
-          B.position.set(2.1 - overlap * 1.62, 0.3 - overlap * 0.16, 0);
-        }
-        A.rotation.y = -0.35 + t * 0.00045;
-        B.rotation.y = 0.35 - t * 0.00045;
-        A.rotation.z = 0.22 + Math.sin(t * 0.0006) * 0.05;
-        B.rotation.z = -0.22 - Math.sin(t * 0.0006) * 0.05;
+        A.position.lerpVectors(A_START, A_END, overlap);
+        B.position.lerpVectors(B_START, B_END, overlap);
 
-        camera.position.z = (portrait ? 5.2 : 6.2) - e * (portrait ? 1.9 : 2.4);
+        rings.spin(t, 0.00055);
+        rings.life(t);
+
+        camera.position.z = (portrait ? 5.0 : 6.2) - e * (portrait ? 1.5 : 2.0);
         camera.lookAt(0, 0, 0);
 
         if (k > 0.72) {
           var g = Math.min(1, (k - 0.72) / 0.22);
-          big.scale.setScalar(0.001 + g * 1.15);
-          big.rotation.y += 0.02;
-          big.rotation.x += 0.012;
+          glass.scale.setScalar(0.001 + g * 0.72);
+          glass.rotation.y += 0.02;
+          glass.rotation.x += 0.012;
         }
-        try { renderer.render(scene, camera); } catch (e) { console.warn("rings render", e); }
+        try { renderer.render(scene, camera); } catch (err) { console.warn("rings render", err); }
         if (!done && k >= 1) { done = true; resolveFn(); return; }
         if (!done) raf = requestAnimationFrame(frame);
       }
