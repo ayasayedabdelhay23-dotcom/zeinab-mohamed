@@ -142,12 +142,16 @@ var CONFIG = {
     if (!track || !items.length) return;
     var idx = 0;
 
-    items.forEach(function (b, i) {
-      var d = document.createElement("i");
-      if (i === 0) d.className = "on";
-      dots.appendChild(d);
-    });
+    var multi = items.length > 1 && !!dots;
+    if (multi) {
+      items.forEach(function (b, i) {
+        var d = document.createElement("i");
+        if (i === 0) d.className = "on";
+        dots.appendChild(d);
+      });
+    }
     function syncDots() {
+      if (!multi) return;
       Array.prototype.forEach.call(dots.children, function (d, i) { d.className = i === idx ? "on" : ""; });
     }
     function goTo(i) {
@@ -181,6 +185,11 @@ var CONFIG = {
     function close() { lb.hidden = true; document.body.style.overflow = ""; }
     items.forEach(function (b, i) { b.addEventListener("click", function () { open(i); }); });
     $("#lbClose").addEventListener("click", close);
+    if (items.length < 2) {
+      var lp = $("#lbPrev"), ln = $("#lbNext");
+      if (lp) lp.style.display = "none";
+      if (ln) ln.style.display = "none";
+    }
     $("#lbPrev").addEventListener("click", function () { open((idx - 1 + items.length) % items.length); });
     $("#lbNext").addEventListener("click", function () { open((idx + 1) % items.length); });
     lb.addEventListener("click", function (e) { if (e.target === lb) close(); });
