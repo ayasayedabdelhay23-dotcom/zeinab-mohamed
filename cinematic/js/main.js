@@ -447,7 +447,7 @@ var CONFIG = {
     lines.forEach(function (l, i) { x.fillText(l, cx, 836 + i * 62); });
 
     /* meta */
-    var metaY = 1214;
+    var metaY = 1120;
     x.strokeStyle = "rgba(212,175,55,.22)"; x.lineWidth = 1.2;
     x.beginPath(); x.moveTo(200, metaY - 62); x.lineTo(W - 200, metaY - 62); x.stroke();
 
@@ -464,9 +464,9 @@ var CONFIG = {
 
     /* small gold flourish to close the composition */
     x.strokeStyle = "rgba(212,175,55,.5)"; x.lineWidth = 1.4;
-    x.beginPath(); x.moveTo(cx - 150, 1470); x.lineTo(cx - 30, 1470); x.stroke();
-    x.beginPath(); x.moveTo(cx + 30, 1470); x.lineTo(cx + 150, 1470); x.stroke();
-    x.beginPath(); x.moveTo(cx, 1458); x.lineTo(cx + 11, 1470); x.lineTo(cx, 1482); x.lineTo(cx - 11, 1470); x.closePath();
+    x.beginPath(); x.moveTo(cx - 150, 1400); x.lineTo(cx - 30, 1400); x.stroke();
+    x.beginPath(); x.moveTo(cx + 30, 1400); x.lineTo(cx + 150, 1400); x.stroke();
+    x.beginPath(); x.moveTo(cx, 1388); x.lineTo(cx + 11, 1400); x.lineTo(cx, 1412); x.lineTo(cx - 11, 1400); x.closePath();
     x.strokeStyle = GOLD; x.lineWidth = 1.8; x.stroke();
 
     return cv;
@@ -523,4 +523,28 @@ var CONFIG = {
     if (b.getAttribute("data-act") === "share") shareInvite();
     else saveInvite(b);
   });
+})();
+
+/* ---------- falling crystal: same motion as the Fatima invite, crystal instead of petals ---------- */
+(function () {
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var wrap = document.createElement("div");
+  wrap.className = "crystal-rain";
+  wrap.setAttribute("aria-hidden", "true");
+  var frag = document.createDocumentFragment();
+  for (var n = 0; n < 16; n++) {
+    var el = document.createElement("i");
+    var spark = n % 3 === 0;
+    var size = 7 + (n * 7) % 8;
+    el.className = spark ? "bead" : "shard";
+    el.style.left = ((n * 37 + (n % 4) * 11) % 100) + "%";
+    el.style.width = size + "px";
+    el.style.height = (spark ? size : Math.round(size * 1.3)) + "px";
+    el.style.animationDuration = (11 + (n * 5) % 9) + "s";
+    el.style.animationDelay = (-(n * 3.7 % 16)).toFixed(1) + "s";
+    el.style.setProperty("--dx", ((n % 5 - 2) * 26) + "px");
+    frag.appendChild(el);
+  }
+  wrap.appendChild(frag);
+  document.body.appendChild(wrap);
 })();
