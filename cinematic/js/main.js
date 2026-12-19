@@ -34,8 +34,9 @@ var CONFIG = {
     nameEn: "Seven Star Hall",
     addrAr: "العباسية – القاهرة – مصر",
     addrEn: "Abbasseya – Cairo – Egypt",
-    mapUrl: "https://www.google.com/maps/search/?api=1&query=" +
-      encodeURIComponent("قاعة سيفين ستارز ميدان العباسية القاهرة")
+    // Verified pin: "قاعة سفن ستار - seven stars", Google Maps place inside
+    // حديقة اللواء عادل محمد أبو الحديد, ~180 m from مسجد النور, Abbassia.
+    mapUrl: "https://www.google.com/maps/place/%D9%82%D8%A7%D8%B9%D8%A9+%D8%B3%D9%81%D9%86+%D8%B3%D8%AA%D8%A7%D8%B1+-+seven+stars/@30.0742835,31.2840195,17z/data=!4m2!3m1!1s0x14583f0052400529:0xdf9680ff7c0e1753"
   },
 
   music: { src: "audio/piano.mp3", volume: 0.55 },
