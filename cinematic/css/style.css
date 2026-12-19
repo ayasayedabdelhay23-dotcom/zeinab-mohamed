@@ -104,10 +104,10 @@ a{color:inherit;text-decoration:none}
   box-shadow:0 34px 80px rgba(0,0,0,.6),inset 0 0 60px rgba(6,32,25,.6)}
 .hero-card::before{content:"";position:absolute;inset:7px;border:1px solid rgba(212,175,55,.26);pointer-events:none}
 .hero-card::after{content:"";position:absolute;inset:11px;border:1px solid rgba(212,175,55,.09);pointer-events:none}
-.rose{position:absolute;width:clamp(44px,10vw,70px);pointer-events:none;opacity:.92;
-  filter:drop-shadow(0 8px 16px rgba(0,0,0,.5));z-index:1}
-.rose.left{left:-30px;bottom:30%}
-.rose.right{right:-30px;top:31%}
+.rose{position:absolute;width:clamp(58px,15.5vw,92px);pointer-events:none;opacity:1;z-index:3;
+  filter:drop-shadow(0 6px 12px rgba(0,0,0,.55)) drop-shadow(0 0 10px rgba(212,175,55,.28))}
+.rose.left{left:0;bottom:30%;transform:translateX(-50%)}
+.rose.right{right:0;top:31%;transform:translateX(50%)}
 .blessing{margin:0;font-family:var(--en);font-size:clamp(.7rem,3.1vw,.86rem);letter-spacing:.16em;color:#d9e8e1;position:relative;z-index:2}
 .names-en{margin:8px 0 0;font-family:var(--en);font-style:italic;font-weight:500;
   font-size:clamp(1.9rem,9vw,3.1rem);line-height:1.15;color:var(--gold-l);
