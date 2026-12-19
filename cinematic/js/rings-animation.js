@@ -33,7 +33,7 @@
         if (fallbackEl) fallbackEl.classList.add("on");
         return new Promise(function (res) { setTimeout(res, 3000); });
       }
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.25));
       renderer.setSize(W, H);
       container.appendChild(renderer.domElement);
 
@@ -46,7 +46,7 @@
       var rim = new THREE.DirectionalLight(0xffcf7a, 0.9); rim.position.set(-4, -2, -3); scene.add(rim);
 
       var rings = ZM.rings3d.build(THREE, renderer, {
-        tube: 0.085, stonesPerRing: 30, stoneR: 0.032,
+        tube: 0.085, stonesPerRing: 18, stoneR: 0.032,
         tilt: -0.26, sparkScale: portrait ? 0.6 : 0.8, shadow: 0.45
       });
       var grp = rings.root;
