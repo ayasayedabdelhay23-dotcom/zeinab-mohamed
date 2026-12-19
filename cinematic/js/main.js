@@ -259,3 +259,78 @@ var CONFIG = {
 
   window.ZM_CONFIG = CONFIG;
 })();
+
+/* ---------- gentle auto-scroll: drifts on its own, yields to the finger ---------- */
+(function () {
+  if (!window.matchMedia || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  var SPEED = 15;        /* px per second — slow enough to read the card by */
+  var RESUME_MS = 1200;  /* pause after she stops before drifting again */
+
+  var paused = true, started = false, last = 0, pos = null;
+  var resumeTimer = null, lastTouch = 0, expectedY = -1;
+
+  function maxY() { return Math.max(0, document.documentElement.scrollHeight - window.innerHeight); }
+
+  function hold() {
+    paused = true;
+    if (resumeTimer) { clearTimeout(resumeTimer); resumeTimer = null; }
+  }
+  function release() {
+    if (resumeTimer) clearTimeout(resumeTimer);
+    lastTouch = Date.now();
+    resumeTimer = setTimeout(function () {
+      resumeTimer = null;
+      if (Date.now() - lastTouch < 600) { release(); return; }
+      pos = window.scrollY;
+      if (pos >= maxY() - 2) return;
+      last = 0;
+      paused = false;
+    }, RESUME_MS);
+  }
+
+  function frame(ts) {
+    if (!last) last = ts;
+    var dt = (ts - last) / 1000;
+    last = ts;
+    if (dt > 0.25) dt = 0.25;
+    if (!paused && started && !document.hidden) {
+      if (pos === null) pos = window.scrollY;
+      var limit = maxY();
+      if (pos < limit - 0.5) {
+        pos += SPEED * dt;
+        if (pos > limit) pos = limit;
+        expectedY = pos;
+        try { window.scrollTo({ top: pos, left: window.scrollX, behavior: "instant" }); }
+        catch (e) { window.scrollTo(window.scrollX, pos); }
+      } else {
+        pos = limit;
+        hold();
+      }
+    }
+    requestAnimationFrame(frame);
+  }
+
+  ["touchstart", "pointerdown", "keydown"].forEach(function (e) {
+    window.addEventListener(e, hold, { passive: true });
+  });
+  ["touchend", "touchcancel", "pointerup", "pointercancel"].forEach(function (e) {
+    window.addEventListener(e, release, { passive: true });
+  });
+  window.addEventListener("wheel", function () { hold(); release(); }, { passive: true });
+  window.addEventListener("scroll", function () {
+    if (expectedY >= 0 && Math.abs(window.scrollY - expectedY) <= 2) return;  /* our own drift */
+    pos = window.scrollY;
+    hold(); release();                                                       /* she took over */
+  }, { passive: true });
+  window.addEventListener("resize", function () { pos = window.scrollY; }, { passive: true });
+
+  var tries = 0;
+  (function waitForSite() {
+    var site = document.getElementById("site");
+    if (site && site.classList.contains("show")) { started = true; last = 0; pos = window.scrollY; release(); return; }
+    if (++tries > 900) return;
+    setTimeout(waitForSite, 150);
+  })();
+  requestAnimationFrame(frame);
+})();
