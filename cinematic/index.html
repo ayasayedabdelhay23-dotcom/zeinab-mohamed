@@ -315,5 +315,24 @@ if(/\.vercel\.app$/.test(location.hostname)){var s=document.createElement('scrip
 <script src="js/rings-animation.js" defer></script>
 <script src="js/countdown.js" defer></script>
 <script src="js/main.js" defer></script>
+<script>
+/* open counter — fire and forget, never blocks or breaks the page */
+(function () {
+  try {
+    var payload = JSON.stringify({ r: document.referrer || '' });
+    function send() {
+      try {
+        if (navigator.sendBeacon) {
+          navigator.sendBeacon('/api/track', new Blob([payload], { type: 'text/plain;charset=UTF-8' }));
+        } else {
+          fetch('/api/track', { method: 'POST', body: payload, keepalive: true, headers: { 'Content-Type': 'text/plain;charset=UTF-8' } }).catch(function () {});
+        }
+      } catch (e) {}
+    }
+    if (document.readyState === 'complete') { setTimeout(send, 0); }
+    else { window.addEventListener('load', send, { once: true }); }
+  } catch (e) {}
+})();
+</script>
 </body>
 </html>

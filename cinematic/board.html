@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#03130f" />
+<meta name="robots" content="noindex, nofollow, noarchive" />
+<title>لوحة الدعوة · زينب ومحمد</title>
+<style>
+  :root{
+    --bg:#03130f; --panel:#07201a; --panel2:#0a2a22; --line:rgba(212,175,55,.28);
+    --gold:#d4af37; --gold-soft:#e8cf87; --text:#eaf3ee; --muted:#9fb5ab; --danger:#ff9a8a;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:
+      radial-gradient(1200px 600px at 50% -10%, #0d3a2e 0%, transparent 60%),
+      radial-gradient(800px 400px at 100% 100%, #0a2f26 0%, transparent 55%),
+      var(--bg);
+    color:var(--text);
+    font-family:"Noto Naskh Arabic","Segoe UI",system-ui,-apple-system,sans-serif;
+    min-height:100vh; padding:18px 14px 40px;
+    -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:720px;margin:0 auto}
+  header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px}
+  .brand{display:flex;flex-direction:column;gap:2px}
+  .brand h1{margin:0;font-size:20px;letter-spacing:.5px;color:var(--gold-soft);font-weight:600}
+  .brand span{font-size:12.5px;color:var(--muted)}
+  .btn{
+    appearance:none;border:1px solid var(--line);background:linear-gradient(180deg,rgba(212,175,55,.16),rgba(212,175,55,.06));
+    color:var(--gold-soft);border-radius:12px;padding:9px 14px;font:inherit;font-size:14px;cursor:pointer;
+  }
+  .btn:active{transform:translateY(1px)}
+  .btn[disabled]{opacity:.5;cursor:default}
+  .card{
+    background:linear-gradient(180deg,var(--panel),var(--panel2));
+    border:1px solid var(--line); border-radius:18px; padding:16px;
+    box-shadow:0 10px 30px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.03);
+  }
+  /* login */
+  #login{max-width:420px;margin:10vh auto 0;text-align:center}
+  #login h2{margin:6px 0 4px;font-size:19px;color:var(--gold-soft);font-weight:600}
+  #login p{margin:0 0 16px;color:var(--muted);font-size:13.5px;line-height:1.7}
+  #login input{
+    width:100%;padding:13px 14px;border-radius:12px;border:1px solid var(--line);
+    background:rgba(0,0,0,.28);color:var(--text);font:inherit;font-size:16px;text-align:center;letter-spacing:1px;
+  }
+  #login input:focus{outline:none;border-color:var(--gold)}
+  #login .btn{width:100%;margin-top:12px;padding:13px;font-size:15.5px}
+  .err{color:var(--danger);font-size:13px;min-height:18px;margin-top:10px}
+  /* stats */
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+  .stat.last{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:start}
+  .stat{padding:14px 12px;text-align:center}
+  .stat .n{font-size:26px;font-weight:700;color:var(--gold-soft);line-height:1.2;font-variant-numeric:tabular-nums}
+  .stat .l{font-size:12px;color:var(--muted);margin-top:4px}
+  .stat.last .n{font-size:14.5px;line-height:1.5;font-weight:600;text-align:end}
+  .stat.last .l{margin-top:0}
+  .meta{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--muted);margin:0 4px 10px}
+  .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#37d67a;margin-inline-end:6px;vertical-align:middle}
+  .dot.stale{background:#d6a137}
+  /* rows */
+  .row{display:flex;gap:12px;padding:12px 4px;border-bottom:1px solid rgba(255,255,255,.06)}
+  .row:last-child{border-bottom:0}
+  .when{min-width:112px;font-size:12px;color:var(--gold-soft);font-variant-numeric:tabular-nums}
+  .when small{display:block;color:var(--muted);font-size:11.5px;margin-top:3px}
+  .what{flex:1;min-width:0}
+  .what .top{font-size:14.5px;margin-bottom:3px}
+  .what .sub{font-size:12.5px;color:var(--muted);line-height:1.6;word-break:break-word}
+  .flag{font-size:13px;opacity:.85}
+  .empty{text-align:center;color:var(--muted);padding:26px 10px;font-size:14px;line-height:1.8}
+  .foot{text-align:center;color:var(--muted);font-size:11.5px;margin-top:18px;line-height:1.8}
+  .hidden{display:none !important}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <section id="login" class="card">
+    <h1 style="margin:0;font-size:15px;color:var(--gold);letter-spacing:2px">Z &amp; M</h1>
+    <h2>لوحة الدعوة</h2>
+    <p>صفحة خاصة بأصحاب الدعوة.<br>اكتبي كلمة السر لعرض عدد مرات فتح الدعوة.</p>
+    <form id="form" autocomplete="off">
+      <input id="pass" type="password" inputmode="text" placeholder="كلمة السر" aria-label="كلمة السر" required />
+      <button class="btn" type="submit" id="go">دخول</button>
+      <div class="err" id="err"></div>
+    </form>
+  </section>
+
+  <section id="board" class="hidden">
+    <header>
+      <div class="brand">
+        <h1>لوحة الدعوة</h1>
+        <span>زينب ومحمد · خطوبة ١٨ يناير ٢٠٢٧</span>
+      </div>
+      <button class="btn" id="refresh" type="button">تحديث</button>
+    </header>
+
+    <div class="stats">
+      <div class="card stat"><div class="n" id="sTotal">—</div><div class="l">إجمالي الفتحات</div></div>
+      <div class="card stat"><div class="n" id="sToday">—</div><div class="l">فتحات النهاردة</div></div>
+      <div class="card stat last"><div class="l">آخر فتحة</div><div class="n" id="sLast">—</div></div>
+    </div>
+
+    <div class="meta">
+      <span><span class="dot" id="dot"></span><span id="updated">—</span></span>
+      <span id="count"></span>
+    </div>
+
+    <div class="card" id="list"><div class="empty">…</div></div>
+
+    <div class="foot">الصفحة دي خاصة بيكم لوحدكم · بتتحدث لوحدها كل ١٥ ثانية<br>مفيش عناوين IP أو أي حاجة تعرّف شخص بعينه — بس المدينة والدولة والجهاز والمتصفح</div>
+  </section>
+
+</div>
+
+<script>
+(function () {
+  var KEY = 'zm_board_pass';
+  var pass = '';
+  var timer = null;
+  var form = document.getElementById('form');
+  var passEl = document.getElementById('pass');
+  var errEl = document.getElementById('err');
+  var goEl = document.getElementById('go');
+  var loginEl = document.getElementById('login');
+  var boardEl = document.getElementById('board');
+  var listEl = document.getElementById('list');
+  var dotEl = document.getElementById('dot');
+
+  function fmt(iso) {
+    if (!iso) return { when: '—', rel: '' };
+    var d = new Date(iso);
+    var when = new Intl.DateTimeFormat('ar-EG', { timeZone: 'Africa/Cairo', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }).format(d);
+    var day = new Intl.DateTimeFormat('ar-EG', { timeZone: 'Africa/Cairo', weekday: 'short' }).format(d);
+    return { when: when, rel: day };
+  }
+  function ago(iso) {
+    if (!iso) return '';
+    var s = Math.max(0, (Date.now() - new Date(iso).getTime()) / 1000);
+    if (s < 60) return 'دلوقتي';
+    if (s < 3600) return 'من ' + Math.floor(s / 60) + ' دقيقة';
+    if (s < 86400) return 'من ' + Math.floor(s / 3600) + ' ساعة';
+    return 'من ' + Math.floor(s / 86400) + ' يوم';
+  }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function deviceLabel(r) {
+    var t = r.device === 'mobile' ? 'موبايل' : (r.device === 'tablet' ? 'تابلت' : 'كمبيوتر');
+    return t + (r.model ? ' · ' + r.model : '');
+  }
+
+  function plural(n) {
+    if (n === 1) return 'فتحة واحدة';
+    if (n === 2) return 'فتحتين';
+    if (n >= 3 && n <= 10) return n + ' فتحات';
+    return n + ' فتحة';
+  }
+  function render(data) {
+    document.getElementById('sTotal').textContent = data.total;
+    document.getElementById('sToday').textContent = data.today;
+    var l = data.last ? fmt(data.last.at) : null;
+    document.getElementById('sLast').textContent = l ? (l.when + ' · ' + ago(data.last.at)) : 'لسه مفيش';
+    document.getElementById('count').textContent = data.rows.length ? plural(data.rows.length) : '';
+    document.getElementById('updated').textContent = 'آخر تحديث ' + new Intl.DateTimeFormat('ar-EG', { timeZone: 'Africa/Cairo', hour: '2-digit', minute: '2-digit', second: '2-digit' }).format(new Date());
+    dotEl.className = 'dot';
+
+    if (!data.rows.length) {
+      listEl.innerHTML = '<div class="empty">لسه محدش فتح الدعوة.<br>أول ما حد يفتحها هتظهر هنا على طول.</div>';
+      return;
+    }
+    var html = '';
+    for (var i = 0; i < data.rows.length; i++) {
+      var r = data.rows[i];
+      var f = fmt(r.at);
+      var place = [r.city, r.country].filter(Boolean).join(' · ');
+      var sub = [];
+      if (r.source) sub.push('جاية من ' + r.source);
+      html += '<div class="row">' +
+        '<div class="when">' + esc(f.when) + '<small>' + esc(f.rel) + '</small></div>' +
+        '<div class="what">' +
+          '<div class="top">' + esc(place || 'مكان غير معروف') + '</div>' +
+          '<div class="sub">' + esc(deviceLabel(r)) + (r.browser ? ' · ' + esc(r.browser) : '') + (r.os ? ' · ' + esc(r.os) : '') + (sub.length ? '<br>' + esc(sub.join(' · ')) : '') + '</div>' +
+        '</div>' +
+      '</div>';
+    }
+    listEl.innerHTML = html;
+  }
+
+  function load() {
+    var btn = document.getElementById('refresh');
+    btn.disabled = true;
+    fetch('/api/opens', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ pass: pass })
+    }).then(function (r) {
+      if (r.status === 401) { throw new Error('auth'); }
+      if (!r.ok) { throw new Error('http'); }
+      return r.json();
+    }).then(function (data) {
+      if (!data || !data.ok) throw new Error('bad');
+      loginEl.classList.add('hidden');
+      boardEl.classList.remove('hidden');
+      render(data);
+    }).catch(function (e) {
+      if (e && e.message === 'auth') {
+        sessionStorage.removeItem(KEY);
+        boardEl.classList.add('hidden');
+        loginEl.classList.remove('hidden');
+        errEl.textContent = 'كلمة السر غلط';
+        pass = '';
+        passEl.value = '';
+      } else {
+        dotEl.className = 'dot stale';
+        document.getElementById('updated').textContent = 'مش قادر يجيب الأرقام دلوقتي — هيحاول تاني';
+      }
+    }).then(function () { btn.disabled = false; });
+  }
+
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    pass = passEl.value.trim();
+    if (!pass) return;
+    errEl.textContent = '';
+    goEl.disabled = true;
+    sessionStorage.setItem(KEY, pass);
+    load();
+    setTimeout(function () { goEl.disabled = false; }, 600);
+  });
+
+  document.getElementById('refresh').addEventListener('click', function () { load(); });
+
+  var saved = sessionStorage.getItem(KEY);
+  if (saved) { pass = saved; load(); }
+  timer = setInterval(function () {
+    if (pass && document.visibilityState === 'visible') load();
+  }, 15000);
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'visible' && pass) load();
+  });
+})();
+</script>
+</body>
+</html>
